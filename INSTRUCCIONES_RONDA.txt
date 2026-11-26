@@ -1,0 +1,22 @@
+RONDA — Caja y pedidos
+
+App de demostración para cafetería, panificados, salados, dulces, kiosco y bebidas.
+
+USO RÁPIDO
+1. Extraé el ZIP en una carpeta.
+2. Abrí index.html con Chrome o Edge. No requiere instalación.
+3. Elegí Mostrador o Mesa. En Mesa, usá las flechas para cambiar de mesa.
+4. Tocá los productos para sumarlos al pedido. Guardá la mesa para dejar el consumo abierto o cobrá para registrar la venta.
+5. El ticket se puede imprimir desde el flujo de cobro en una impresora común o térmica compatible con el navegador.
+6. Productos y stock se administran en el menú; ventas, arqueo y exportación también están disponibles allí.
+
+La Mesa 03 trae un pedido de muestra de $14.100 para que puedas comparar la pantalla con la referencia. Podés modificarlo, vaciarlo o cambiar de mesa. Los productos, precios y cantidades iniciales son editables.
+
+PIN DE ENCARGADO
+En Respaldo y ajustes podés definir un PIN de 4 a 8 números. Con PIN activo, se pide para anular ventas, editar productos y precios, ingresar mercadería, ajustar stock, registrar retiros o ingresos de efectivo, cambiar la caja inicial, cerrar el turno y abrir Respaldo y ajustes. Tres intentos fallidos bloquean 30 segundos.
+Al cerrar el turno, anotá el efectivo contado: la app muestra y guarda el sobrante o faltante.
+
+DATOS Y LÍMITES
+Los cambios se guardan localmente en el navegador de esa computadora; no se sincronizan entre equipos. Hacé una copia de seguridad desde Configuración antes de borrar datos del navegador.
+
+El ticket es interno. Esta versión no se conecta a ARCA ni emite comprobantes fiscales/CAE.
