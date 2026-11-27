@@ -32,6 +32,18 @@ NOVEDADES
 - Reportes: en Ventas y caja, productos más vendidos y ventas por hora del período elegido.
 - Pasar de mesa y Pre-cuenta vuelven a estar visibles en el panel del pedido cuando hay una mesa abierta.
 
+ALERTAS EN MESAS
+"Sentar clientes" (en la caja, con una mesa vacía) marca la mesa como ocupada aunque todavía no pidan. En el plano aparece en rojo "Sin pedir" si pasan 15 minutos sin pedido, y en amarillo "min sin pedir" si pasan 30 minutos desde el último pedido. Los tiempos se cambian en Respaldo y ajustes.
+
+COMANDA POR SECTOR
+Cada producto indica dónde se prepara (Barra, Cocina o "No lleva comanda", por ejemplo kiosco). "Enviar comanda a cocina" arma una comanda por sector y se pueden imprimir juntas o por separado. Los sectores se editan en Respaldo y ajustes y en cada producto.
+
+PROMOCIONES
+En Productos y stock > Promociones: 2x1/3x2, porcentaje de descuento por producto o categoría, y combos a precio fijo. Se pueden limitar a ciertos días y horarios y se aplican solas en la caja; aparecen en el pedido, el ticket y el CSV. Vienen dos ejemplos desactivados.
+
+GASTOS Y PROVEEDORES (solo encargado)
+Cargá proveedores y gastos (fecha, categoría, importe, vencimiento). Arriba se ven los vencidos y por vencer; "Pagar" registra el pago y, si es con efectivo de la caja, lo descuenta del arqueo. "Resultado del mes" muestra ventas cobradas menos gastos, por categoría.
+
 DATOS Y LÍMITES
 Los cambios se guardan localmente en el navegador de esa computadora; no se sincronizan entre equipos. Hacé una copia de seguridad desde Configuración antes de borrar datos del navegador.
 

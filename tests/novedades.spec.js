@@ -32,19 +32,29 @@ test('adicionales: se editan desde el producto', async ({ page }) => {
   await expect(page.locator('.mod-opt').first()).toContainText('Miel');
 });
 
-test('comanda: envía solo lo nuevo y marca lo enviado', async ({ page }) => {
-  // Mesa 03 trae 4 productos de muestra
+test('comanda: separa por sector y envía solo lo nuevo', async ({ page }) => {
+  // Mesa 03: café con leche, medialuna y agua (Barra) + tostado (Cocina)
   await h.desplegarPedido(page);
   await page.click('#kitchen-btn');
-  await expect(page.locator('.ticket.kitchen .kline')).toHaveCount(4);
+  await expect(page.locator('.ticket.kitchen')).toHaveCount(2);
+  await expect(page.locator('.ticket.kitchen[data-sector="Barra"] .kline')).toHaveCount(3);
+  await expect(page.locator('.ticket.kitchen[data-sector="Cocina"] .kline')).toHaveCount(1);
   await page.click('#cancel-modal');
   await h.plegarPedido(page);
-  await h.agregarProducto(page, 26); // Chicle
+  await h.agregarProducto(page, 13); // Tostado de jamón (Cocina)
   await h.desplegarPedido(page);
   await expect(page.locator('#cartrows')).toContainText('1 sin enviar');
   await page.click('#kitchen-btn');
-  await expect(page.locator('.ticket.kitchen .kline')).toHaveCount(1);
-  await expect(page.locator('.ticket.kitchen')).toContainText('Chicle');
+  await expect(page.locator('.ticket.kitchen')).toHaveCount(1);
+  await expect(page.locator('.ticket.kitchen')).toContainText('Tostado de jamón');
+  await expect(page.locator('.ticket.kitchen')).toContainText('COCINA');
+  await page.click('#cancel-modal');
+  // Kiosco no lleva comanda
+  await h.plegarPedido(page);
+  await h.agregarProducto(page, 26);
+  await h.desplegarPedido(page);
+  await page.click('#kitchen-btn');
+  await expect(h.toast(page)).toContainText('no llevan comanda');
   const db = await h.leerDB(page);
   const mesa = db.tables.find(t => t.id === 3);
   expect(mesa.items.every(x => x.sent === x.qty)).toBe(true);
