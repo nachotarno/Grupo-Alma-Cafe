@@ -674,8 +674,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       <div class="panel">
         <div class="toolbar">
           <input class="search" id="stock-search" placeholder="Buscar producto…" />
-          <select class="select" id="stock-cat-filter"><option value="all">Todas las categorías</option></select>
-          <select class="select" id="stock-filter">
+          <select class="select" id="stock-cat-filter" aria-label="Filtrar por categoría"><option value="all">Todas las categorías</option></select>
+          <select class="select" id="stock-filter" aria-label="Filtrar por estado de stock">
             <option value="all">Todos los estados</option>
             <option value="low">Stock bajo</option>
             <option value="out">Sin stock</option>
@@ -700,7 +700,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
           <h2 style="margin:3px 0 0;font-size:18px">Ventas y arqueo</h2>
         </div>
         <div class="saleshead">
-          <select class="select" id="sales-filter">
+          <select class="select" id="sales-filter" aria-label="Período de ventas">
             <option value="shift">Turno actual</option>
             <option value="today">Hoy</option>
             <option value="all">Histórico</option>
@@ -1346,7 +1346,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       <p class="msub">Elegí la mesa destino. Si ya tiene consumo, se unifican los ítems.</p>
       <div class="field">
         <label>Mesa destino</label>
-        <select id="dest-table">
+        <select id="dest-table" aria-label="Mesa destino">
           ${others.map(t => `<option value="${t.id}">${esc(t.name)}${t.items.length ? ' (ocupada · ' + money(itemsTotal(t.items)) + ')' : ' (disponible)'}</option>`).join('')}
         </select>
       </div>
@@ -1943,7 +1943,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       <p class="msub">Registrá un retiro o un ingreso de cambio en caja.</p>
       <div class="field">
         <label>Tipo</label>
-        <select id="mov-type">
+        <select id="mov-type" aria-label="Tipo de movimiento">
           <option value="out">Retiro de caja</option>
           <option value="in">Ingreso a caja</option>
         </select>
@@ -2210,7 +2210,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     $('#modal').innerHTML = content;
     $('#modalbg').classList.add('on');
     const firstInput = $('#modal input:not([type=hidden]), #modal select');
-    if (firstInput) setTimeout(() => firstInput.focus(), 40);
+    if (firstInput) firstInput.focus();
   }
   function hideModal() { $('#modalbg').classList.remove('on'); }
 

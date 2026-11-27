@@ -1,0 +1,14 @@
+{
+  "name": "grupo-alma-cafe",
+  "version": "1.0.0",
+  "description": "Ronda — caja y pedidos para cafetería (Grupo Alma Café)",
+  "scripts": {
+    "test": "playwright test",
+    "test:informe": "playwright show-report"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0"
+  },
+  "private": true
+}
