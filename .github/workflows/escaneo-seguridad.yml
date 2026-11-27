@@ -1,0 +1,20 @@
+# Escaneo de seguridad de la app publicada con OWASP ZAP.
+# Se corre a mano desde la pestaña Actions -> "Escaneo de seguridad (ZAP)" -> Run workflow.
+name: Escaneo de seguridad (ZAP)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Escaneo básico de OWASP ZAP
+        uses: zaproxy/action-baseline@v0.12.0
+        with:
+          target: https://nachotarno.github.io/Grupo-Alma-Cafe/
+          allow_issue_writing: false
+          fail_action: false
