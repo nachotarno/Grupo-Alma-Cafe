@@ -45,8 +45,16 @@ async function elegirMostrador(page) {
   await plegarPedido(page);
 }
 
-async function agregarProducto(page, id, veces = 1) {
-  for (let i = 0; i < veces; i++) await page.click(`[data-product="${id}"]`);
+// Agrega un producto. Si tiene adicionales, elige los indicados (o ninguno) y confirma.
+async function agregarProducto(page, id, veces = 1, extras = []) {
+  for (let i = 0; i < veces; i++) {
+    await page.click(`[data-product="${id}"]`);
+    const confirmar = page.locator('#confirm-mods');
+    if (await confirmar.isVisible()) {
+      for (const e of extras) await page.locator('.mod-opt', { hasText: e }).locator('input').check();
+      await confirmar.click();
+    }
+  }
 }
 
 async function cobrar(page, { medio, cliente, abona } = {}) {

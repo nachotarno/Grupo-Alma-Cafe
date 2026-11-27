@@ -439,6 +439,29 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     .cartactions button{font-size:21px;min-height:68px;line-height:1.15}
     .cartactions #checkout{flex:1.45}
     .cart-toggle{display:none}
+    /* Adicionales */
+    .mod-opt{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;min-height:48px;background:#fffaf3}
+    .mod-opt input{width:20px;height:20px}
+    .field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:#fff;resize:vertical}
+    /* Comanda */
+    .sent-tag{color:#2f6b45;font-weight:600}
+    .sent-tag.pending{color:#b8641f}
+    .ticket.kitchen h3{font-size:18px}
+    #table-tools:not(.hidden){display:flex!important;padding:8px 0 4px}
+    #kitchen-btn{width:100%;min-height:42px;margin:0 0 8px;font-weight:700}
+    @media(max-width:760px){.cart.collapsed #kitchen-btn{display:none!important}}
+    .ticket.kitchen .kline{font-size:16px;margin:6px 0}
+    .ticket.kitchen .kline small{display:block;font-size:12px;margin-left:22px}
+    /* Pago dividido */
+    .split-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin-bottom:8px}
+    .split-row label{font-size:13px;font-weight:600}
+    /* Reportes */
+    .report-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+    .rep-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+    .rep-row small{color:#8a7a6a}
+    .rep-bar{grid-column:1/-1;height:6px;border-radius:3px;background:#f0e3d0;overflow:hidden}
+    .rep-bar i{display:block;height:100%;border-radius:3px;background:#174c2d}
+    @media(max-width:760px){.report-grid{grid-template-columns:1fr}.split-row{grid-template-columns:1fr}}
     .modalbg{z-index:60}
     .brand-word{white-space:nowrap;max-width:380px;overflow:hidden;text-overflow:ellipsis}
     .top>div:first-child{min-width:0}
@@ -632,6 +655,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
           <div class="cartrows" id="cartrows"></div>
           <div class="cartempty" id="cartempty">Pedido vacío.<br>Seleccioná productos de la carta para cargar.</div>
           <div class="carttotal hidden" id="carttotal">
+            <button type="button" class="secondary hidden" id="kitchen-btn">Enviar comanda a cocina</button>
             <input class="noteinput" id="order-note" placeholder="Nota de comanda (ej. leche de almendras, para llevar)…" />
             <div class="totalrow"><span>Subtotal</span><span id="subtotal"></span></div>
             <div class="totalrow grand"><span>Total</span><span id="grandtotal"></span></div>
@@ -731,6 +755,17 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         </div>
         <div id="cash-movements-list"></div>
       </div>
+
+      <div class="report-grid">
+        <div class="panel">
+          <div class="panelhead"><div><h2>Productos más vendidos</h2><span class="small muted" id="top-products-label"></span></div></div>
+          <div id="top-products"></div>
+        </div>
+        <div class="panel">
+          <div class="panelhead"><div><h2>Ventas por hora</h2><span class="small muted">Según el período elegido arriba</span></div></div>
+          <div id="sales-by-hour"></div>
+        </div>
+      </div>
     </section>
   </main>
 </div>
@@ -781,6 +816,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     { id: 26, name: 'Chicle', category: 'Kiosco', price: 1500, stock: 35, min: 10, color: '#7c4d6b' },
     { id: 27, name: 'Caramelo', category: 'Kiosco', price: 1200, stock: 50, min: 15, color: '#b84a27' }
   ];
+
+  // Adicionales de ejemplo (se editan en Productos y stock)
+  const MILK_MODS = [{ name: 'Leche de almendras', price: 600 }, { name: 'Leche deslactosada', price: 300 }, { name: 'Shot extra', price: 900 }, { name: 'Para llevar', price: 0 }];
+  const TOAST_MODS = [{ name: 'Extra queso', price: 800 }, { name: 'Pan integral', price: 0 }];
+  const DEFAULT_MODS = { 2: MILK_MODS, 3: MILK_MODS, 4: MILK_MODS, 5: MILK_MODS, 1: [{ name: 'Shot extra', price: 900 }, { name: 'Para llevar', price: 0 }], 12: TOAST_MODS, 13: TOAST_MODS, 14: TOAST_MODS };
+  initialProducts.forEach(p => { if (DEFAULT_MODS[p.id]) p.mods = DEFAULT_MODS[p.id]; });
 
   const todayStartIso = () => {
     const d = new Date();
@@ -856,11 +897,21 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   const str = (v, d = '', max = 200) => (v == null || v === '' ? d : String(v)).slice(0, max);
   const isoOr = (v, d = null) => (typeof v === 'string' && !Number.isNaN(Date.parse(v)) ? v : d);
   const HEX = /^#[0-9a-f]{3,8}$/i;
+  const lineKey = it => `${it.id}|${(it.mods || []).join(',')}`;
+  const cleanMods = m => (Array.isArray(m) ? m : []).slice(0, 20)
+    .map(x => ({ name: str(x?.name, '', 40).trim(), price: Math.max(0, int(x?.price)) }))
+    .filter(x => x.name);
   const cleanItem = x => {
     const it = { id: int(x?.id), name: str(x?.name, 'Producto'), price: Math.max(0, num(x?.price)), qty: Math.max(1, int(x?.qty, 1)) };
+    if (Array.isArray(x?.mods) && x.mods.length) it.mods = x.mods.slice(0, 10).map(m => str(m, '', 40));
+    if (x?.sent) it.sent = Math.min(it.qty, Math.max(0, int(x.sent)));
     if (x?.deducted != null) it.deducted = Math.max(0, int(x.deducted));
+    it.k = lineKey(it);
     return it;
   };
+  const cleanPayments = p => (Array.isArray(p) ? p : [])
+    .filter(x => PAYMENTS.includes(x?.method))
+    .map(x => ({ method: x.method, amount: Math.max(0, num(x.amount)) }));
 
   // Valida y normaliza todo lo que entra (localStorage o respaldo importado):
   // números a número, textos a texto, colores hex. Evita inyección de HTML/CSS.
@@ -873,7 +924,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       shopName: str(st.shopName, base.settings.shopName, 60),
       shopSub: str(st.shopSub, base.settings.shopSub, 80),
       userName: str(st.userName, base.settings.userName, 60),
-      pinHash: typeof st.pinHash === 'string' && /^[0-9a-f]{8,64}$/i.test(st.pinHash) ? st.pinHash : ''
+      pinHash: typeof st.pinHash === 'string' && /^[0-9a-f]{8,64}$/i.test(st.pinHash) ? st.pinHash : '',
+      blindClose: !!st.blindClose
     };
     const cb = d.cashbox || {};
     out.cashbox = {
@@ -895,11 +947,13 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         price: Math.max(0, int(p?.price)), stock: int(p?.stock), min: Math.max(0, int(p?.min))
       };
       prod.color = HEX.test(p?.color || '') ? p.color : colorForProduct({ category: prod.category });
+      prod.mods = cleanMods(p?.mods);
       return prod;
     });
     out.sales = (Array.isArray(d.sales) ? d.sales : []).map(x => ({
       id: int(x?.id), at: isoOr(x?.at, new Date().toISOString()), items: Array.isArray(x?.items) ? x.items.map(cleanItem) : [],
-      place: str(x?.place, 'Mostrador', 40), payment: PAYMENTS.includes(x?.payment) ? x.payment : 'Efectivo',
+      place: str(x?.place, 'Mostrador', 40), payment: (PAYMENTS.includes(x?.payment) || x?.payment === 'Dividido') ? x.payment : 'Efectivo',
+      payments: cleanPayments(x?.payments),
       customer: str(x?.customer, '', 80), subtotal: num(x?.subtotal ?? x?.total), discountPct: Math.min(100, Math.max(0, num(x?.discountPct))),
       discountAmount: Math.max(0, num(x?.discountAmount)), total: Math.max(0, num(x?.total)), note: str(x?.note, '', 200), annulled: !!x?.annulled
     }));
@@ -955,7 +1009,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     } catch (e) {
       console.warn('Iniciando almacenamiento limpio.', e);
     }
-    return blank();
+    return normalizeDB(blank());
   }
 
   let db = loadDB();
@@ -976,6 +1030,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   const getTableByTarget = t => t.startsWith('table-') ? db.tables.find(tb => tb.id === Number(t.slice(6))) : null;
   const targetLabel = t => t === 'mostrador' ? 'Mostrador' : (getTableByTarget(t)?.name || 'Mesa');
   const occupiedCount = () => db.tables.filter(t => t.items.length > 0).length;
+
+  // Pagos de una venta (venta dividida o un solo medio)
+  const salePays = s => (s.payments && s.payments.length) ? s.payments : [{ method: s.payment, amount: s.total }];
+  const payLabel = s => s.payment === 'Dividido' ? salePays(s).map(p => `${p.method} ${money(p.amount)}`).join(' + ') : s.payment;
 
   function payIcon(pm) {
     if (pm === 'Efectivo') return '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>';
@@ -1194,7 +1252,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
     $('#products').style.gridTemplateRows = `repeat(${Math.max(1, Math.ceil(ps.length / 3))}, minmax(58px, auto))`;
     $('#products').innerHTML = ps.map(p => {
-      const inCart = cart.find(x => x.id === p.id)?.qty || 0;
+      const inCart = cart.filter(x => x.id === p.id).reduce((a, x) => a + x.qty, 0);
       const stockCls = p.stock <= 0 ? 'out' : (p.stock <= p.min ? 'low' : '');
       const stockTxt = p.stock <= 0 ? 'Sin stock' : `Stock ${p.stock}`;
       return `
@@ -1205,40 +1263,115 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         </button>`;
     }).join('');
     $$('[data-product]').forEach(b => {
-      b.onclick = () => addToCart(Number(b.dataset.product));
+      b.onclick = () => onProductTap(Number(b.dataset.product));
     });
     drawCart();
   }
 
-  function addToCart(id) {
+  function onProductTap(id) {
     const p = db.products.find(x => x.id === id);
     if (!p) return;
-    const row = cart.find(x => x.id === id);
-    const nextQty = (row ? row.qty : 0) + 1;
+    if (p.mods && p.mods.length) openModsModal(p);
+    else addToCart(id, []);
+  }
+
+  function openModsModal(p) {
+    modal(`
+      <h2>${esc(p.name)}</h2>
+      <p class="msub">Elegí adicionales (opcional) · ${money(p.price)}</p>
+      <div class="mods-list">
+        ${p.mods.map((m, i) => `<label class="mod-opt"><input type="checkbox" data-mod="${i}" /><span>${esc(m.name)}</span><b class="num-tab">${m.price ? '+' + money(m.price) : 'sin cargo'}</b></label>`).join('')}
+      </div>
+      <div class="modalactions">
+        <button class="secondary" id="cancel-modal">Cancelar</button>
+        <button class="primary" id="confirm-mods">Agregar</button>
+      </div>
+    `);
+    $('#cancel-modal').onclick = hideModal;
+    $('#confirm-mods').onclick = () => {
+      const sel = $$('[data-mod]').filter(c => c.checked).map(c => p.mods[Number(c.dataset.mod)]);
+      hideModal();
+      addToCart(p.id, sel);
+    };
+  }
+
+  function addToCart(id, sel = []) {
+    const p = db.products.find(x => x.id === id);
+    if (!p) return;
+    const modNames = sel.map(m => m.name);
+    const k = `${id}|${modNames.join(',')}`;
+    const row = cart.find(x => x.k === k);
+    const nextQty = cart.filter(x => x.id === id).reduce((a, x) => a + x.qty, 0) + 1;
     if (p.stock <= 0 && nextQty === 1) {
       toast(`${p.name} figura sin stock`);
     } else if (nextQty > p.stock && p.stock > 0) {
       toast(`Supera el stock disponible de ${p.name} (${p.stock})`);
     }
     if (row) row.qty++;
-    else cart.push({ id, name: p.name, price: p.price, qty: 1 });
+    else {
+      const item = {
+        id, k, qty: 1,
+        name: modNames.length ? `${p.name} (${modNames.join(', ')})` : p.name,
+        price: p.price + sel.reduce((a, m) => a + (m.price || 0), 0)
+      };
+      if (modNames.length) item.mods = modNames;
+      cart.push(item);
+    }
     cartDirty = true;
     drawPOS();
   }
 
-  function changeQty(id, delta) {
-    const row = cart.find(x => x.id === id);
+  function changeQty(k, delta) {
+    const row = cart.find(x => x.k === k);
     if (!row) return;
     row.qty += delta;
-    if (row.qty < 1) cart = cart.filter(x => x.id !== id);
+    if (row.sent > row.qty) row.sent = row.qty;
+    if (row.qty < 1) cart = cart.filter(x => x.k !== k);
     cartDirty = true;
     drawPOS();
   }
 
-  function removeCartItem(id) {
-    cart = cart.filter(x => x.id !== id);
+  function removeCartItem(k) {
+    cart = cart.filter(x => x.k !== k);
     cartDirty = true;
     drawPOS();
+  }
+
+  // ---------- COMANDA DE COCINA ----------
+  function sendKitchen() {
+    const pending = cart.map(x => ({ ...x, pend: x.qty - (x.sent || 0) })).filter(x => x.pend > 0);
+    if (!pending.length) { toast('No hay productos nuevos para enviar a cocina.'); return; }
+    const place = targetLabel(activeTarget);
+    const dt = new Date();
+    const html = `
+      <div class="ticket kitchen">
+        <h3>COMANDA · ${esc(place.toUpperCase())}</h3>
+        <div class="tcenter">${dt.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })} · ${esc(db.settings.userName || '')}</div>
+        <hr>
+        ${pending.map(x => `<div class="kline"><b>${x.pend}×</b> ${esc(x.name)}</div>`).join('')}
+        ${orderNote.trim() ? `<hr><div class="kline"><b>Nota:</b> ${esc(orderNote.trim())}</div>` : ''}
+      </div>`;
+    cart.forEach(x => { x.sent = x.qty; });
+    const tbl = getTableByTarget(activeTarget);
+    if (tbl) {
+      tbl.items = cart.map(x => ({ ...x }));
+      tbl.note = orderNote.trim();
+      if (!tbl.openedAt) tbl.openedAt = new Date().toISOString();
+      cartDirty = false;
+      persist();
+    }
+    drawPOS();
+    modal(`
+      <h2>Comanda para cocina</h2>
+      <p class="msub">${pending.reduce((a, x) => a + x.pend, 0)} ítems nuevos · ${esc(place)}</p>
+      ${html}
+      <div class="modalactions">
+        <button class="secondary" id="cancel-modal">Cerrar</button>
+        <button class="primary" id="print-kitchen">Imprimir comanda</button>
+      </div>
+    `);
+    $('#cancel-modal').onclick = hideModal;
+    $('#print-kitchen').onclick = () => { $('#print-area').innerHTML = html; window.print(); };
   }
 
   function drawCart() {
@@ -1265,19 +1398,20 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       ? `${label} · ${units} ${units === 1 ? 'ítem' : 'ítems'} · ${money(itemsTotal(cart))}`
       : `${label} · pedido vacío`;
 
+    const anySent = cart.some(x => x.sent);
     $('#cartrows').innerHTML = cart.map(x => `
       <div class="cartrow">
         <div>
           <div class="prodname">${esc(x.name)}</div>
-          <div class="prodmeta num-tab">${money(x.price)}</div>
+          <div class="prodmeta num-tab">${money(x.price)}${(x.sent || 0) >= x.qty ? ' · <span class="sent-tag">En cocina</span>' : (anySent ? ` · <span class="sent-tag pending">${x.qty - (x.sent || 0)} sin enviar</span>` : '')}</div>
         </div>
         <div class="qty">
-          <button data-minus="${x.id}" title="Restar">−</button>
+          <button data-minus="${esc(x.k)}" title="Restar" aria-label="Restar ${esc(x.name)}">−</button>
           <b>${x.qty}</b>
-          <button data-plus="${x.id}" title="Sumar">+</button>
+          <button data-plus="${esc(x.k)}" title="Sumar" aria-label="Sumar ${esc(x.name)}">+</button>
         </div>
         <b class="num-tab">${money(x.price * x.qty)}</b>
-        <button class="del-item" data-del="${x.id}" title="Quitar">
+        <button class="del-item" data-del="${esc(x.k)}" title="Quitar" aria-label="Quitar ${esc(x.name)}">
           <svg class="ico-svg" style="width:14px;height:14px" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -1312,9 +1446,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       payBtn.classList.remove('hidden');
     }
 
-    $$('[data-minus]').forEach(b => b.onclick = () => changeQty(Number(b.dataset.minus), -1));
-    $$('[data-plus]').forEach(b => b.onclick = () => changeQty(Number(b.dataset.plus), 1));
-    $$('[data-del]').forEach(b => b.onclick = () => removeCartItem(Number(b.dataset.del)));
+    $$('[data-minus]').forEach(b => b.onclick = () => changeQty(b.dataset.minus, -1));
+    $$('[data-plus]').forEach(b => b.onclick = () => changeQty(b.dataset.plus, 1));
+    $$('[data-del]').forEach(b => b.onclick = () => removeCartItem(b.dataset.del));
+    $('#kitchen-btn').classList.toggle('hidden', !cart.length);
   }
 
   function saveTableOrder() {
@@ -1361,8 +1496,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       const dest = db.tables.find(t => t.id === destId);
       if (!dest) return;
       for (const item of cart) {
-        const existing = dest.items.find(x => x.id === item.id && x.price === item.price);
-        if (existing) existing.qty += item.qty;
+        const existing = dest.items.find(x => x.k === item.k);
+        if (existing) { existing.qty += item.qty; existing.sent = (existing.sent || 0) + (item.sent || 0); }
         else dest.items.push({ ...item });
       }
       if (orderNote.trim()) {
@@ -1392,12 +1527,16 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     let discountPct = 0;
     let cashGiven = sub;
     let customer = '';
+    let split = false;
+    const splitAmts = {};
     const knownCustomers = [...new Set(db.sales.filter(x => x.customer).map(x => x.customer))].slice(0, 50);
 
     function renderCheckout() {
       const discAmt = Math.round(sub * (discountPct / 100));
       const finalTotal = Math.max(0, sub - discAmt);
-      const isCash = selectedPayment === 'Efectivo';
+      const isCash = !split && selectedPayment === 'Efectivo';
+      const splitSum = () => PAYMENTS.reduce((a, pm) => a + Math.round(Number(splitAmts[pm]) || 0), 0);
+      const needsCustomer = split ? Math.round(Number(splitAmts['Cuenta corriente']) || 0) > 0 : selectedPayment === 'Cuenta corriente';
       const change = Math.max(0, (Number(cashGiven) || 0) - finalTotal);
       const insufficient = isCash && cashGiven !== '' && Number(cashGiven) < finalTotal;
 
@@ -1413,13 +1552,19 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         </div>
 
         <div class="field">
-          <label>Medio de pago</label>
+          <label style="display:flex;justify-content:space-between;align-items:center">Medio de pago
+            <button type="button" class="ghost btn-sm" id="split-toggle">${split ? 'Un solo medio' : 'Dividir pago'}</button>
+          </label>
+          ${split ? `
+            ${PAYMENTS.map(pm => `<div class="split-row"><label for="split-${PAYMENTS.indexOf(pm)}">${esc(pm)}</label><input id="split-${PAYMENTS.indexOf(pm)}" type="number" min="0" data-split="${esc(pm)}" value="${splitAmts[pm] ?? ''}" placeholder="0" /></div>`).join('')}
+            <div class="changebox" id="split-rest"></div>
+          ` : `
           <div class="paygrid">
             ${PAYMENTS.map(pm => `<button type="button" class="paybtn ${selectedPayment === pm ? 'active' : ''}" data-pay="${esc(pm)}">${payIcon(pm)}<span>${esc(pm)}</span></button>`).join('')}
-          </div>
+          </div>`}
         </div>
 
-        ${selectedPayment === 'Cuenta corriente' ? `
+        ${needsCustomer ? `
           <div class="field">
             <label>Cliente (obligatorio para cuenta corriente)</label>
             <input id="cc-customer" list="cc-list" maxlength="80" value="${esc(customer)}" placeholder="Nombre y apellido" />
@@ -1455,6 +1600,29 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
       $('#cancel-modal').onclick = hideModal;
       if ($('#cc-customer')) $('#cc-customer').oninput = e => { customer = e.target.value; };
+      $('#split-toggle').onclick = () => {
+        split = !split;
+        if (split && !splitSum()) splitAmts[selectedPayment] = finalTotal;
+        renderCheckout();
+      };
+      const drawSplitRest = () => {
+        const box = $('#split-rest');
+        if (!box) return;
+        const rest = finalTotal - splitSum();
+        box.innerHTML = rest === 0
+          ? '<span>Montos completos</span><strong style="color:var(--ok)">✓</strong>'
+          : `<span style="color:var(--bad)">${rest > 0 ? 'Falta asignar' : 'Sobra'}</span><strong style="color:var(--bad)">${money(Math.abs(rest))}</strong>`;
+      };
+      drawSplitRest();
+      $$('[data-split]').forEach(inp => {
+        inp.oninput = () => {
+          const hadCC = Math.round(Number(splitAmts['Cuenta corriente']) || 0) > 0;
+          splitAmts[inp.dataset.split] = inp.value;
+          const hasCC = Math.round(Number(splitAmts['Cuenta corriente']) || 0) > 0;
+          if (hadCC !== hasCC) { renderCheckout(); $(`[data-split="${inp.dataset.split}"]`)?.focus(); return; }
+          drawSplitRest();
+        };
+      });
       $$('[data-disc]').forEach(b => {
         b.onclick = () => {
           discountPct = Number(b.dataset.disc);
@@ -1494,19 +1662,27 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
           toast('El monto entregado es menor al total.');
           return;
         }
-        if (selectedPayment === 'Cuenta corriente' && !customer.trim()) {
+        let payments = [];
+        if (split) {
+          payments = PAYMENTS.map(pm => ({ method: pm, amount: Math.round(Number(splitAmts[pm]) || 0) })).filter(p => p.amount > 0);
+          if (splitSum() !== finalTotal || !payments.length) {
+            toast(`Los montos tienen que sumar ${money(finalTotal)}.`);
+            return;
+          }
+        }
+        if (needsCustomer && !customer.trim()) {
           toast('Indicá a qué cliente se carga la cuenta corriente.');
           $('#cc-customer')?.focus();
           return;
         }
-        finalizeSale(discountPct, discAmt, finalTotal, selectedPayment === 'Cuenta corriente' ? customer.trim() : '');
+        finalizeSale(discountPct, discAmt, finalTotal, needsCustomer ? customer.trim() : '', payments);
       };
     }
 
     renderCheckout();
   }
 
-  function finalizeSale(discountPct, discountAmount, finalTotal, customer = '') {
+  function finalizeSale(discountPct, discountAmount, finalTotal, customer = '', payments = []) {
     const place = targetLabel(activeTarget);
     const soldItems = cart.map(x => {
       const p = db.products.find(y => y.id === x.id);
@@ -1523,7 +1699,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       at: new Date().toISOString(),
       items: soldItems,
       place,
-      payment: selectedPayment,
+      payment: payments.length > 1 ? 'Dividido' : (payments[0]?.method || selectedPayment),
+      payments: payments.length > 1 ? payments : [],
       customer,
       subtotal: itemsTotal(cart),
       discountPct,
@@ -1568,7 +1745,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         <hr>
         <div class="tline"><span>Fecha:</span><span>${dateLine}</span></div>
         <div class="tline"><span>Ubicación:</span><span>${esc(saleOrPrecheck.place)}</span></div>
-        ${!isPrecheck ? `<div class="tline"><span>Pago:</span><span>${esc(saleOrPrecheck.payment)}</span></div>` : ''}
+        ${!isPrecheck ? `<div class="tline"><span>Pago:</span><span>${esc(payLabel(saleOrPrecheck))}</span></div>` : ''}
         ${saleOrPrecheck.customer ? `<div class="tline"><span>Cliente:</span><span>${esc(saleOrPrecheck.customer)}</span></div>` : ''}
         ${saleOrPrecheck.note ? `<div class="tline"><span>Nota:</span><span>${esc(saleOrPrecheck.note)}</span></div>` : ''}
         <hr>
@@ -1704,6 +1881,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         <input id="prod-cat" list="cat-suggestions" value="${esc(existing?.category || '')}" placeholder="Ej. Café" />
         <datalist id="cat-suggestions">${existingCats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
       </div>
+      <div class="field">
+        <label for="prod-mods">Adicionales (uno por línea: nombre | precio)</label>
+        <textarea id="prod-mods" rows="3" placeholder="Leche de almendras | 600">${esc((existing?.mods || []).map(m => `${m.name} | ${m.price}`).join('\n'))}</textarea>
+      </div>
       <div class="field-row">
         <div class="field"><label>Precio de venta ($)</label><input id="prod-price" type="number" min="0" value="${existing ? existing.price : ''}" placeholder="3200" /></div>
         <div class="field"><label>Stock mínimo alerta</label><input id="prod-min" type="number" min="0" value="${existing ? existing.min : 5}" /></div>
@@ -1741,7 +1922,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         toast('Completá nombre y precio válido.');
         return;
       }
+      const mods = cleanMods($('#prod-mods').value.split('\n').map(l => {
+        const [n, pr] = l.split('|');
+        return { name: (n || '').trim(), price: Number(String(pr || '0').replace(/[^0-9]/g, '')) || 0 };
+      }));
       if (existing) {
+        existing.mods = mods;
         existing.name = name;
         existing.category = cat;
         existing.price = Math.round(price);
@@ -1750,7 +1936,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         toast('Producto actualizado');
       } else {
         const stock = Math.max(0, Number($('#prod-stock').value) || 0);
-        db.products.unshift({ id: db.nextId++, name, category: cat, price: Math.round(price), stock: Math.round(stock), min: Math.round(min), color: chosenColor });
+        db.products.unshift({ id: db.nextId++, name, category: cat, price: Math.round(price), stock: Math.round(stock), min: Math.round(min), color: chosenColor, mods });
         toast('Producto creado');
       }
       hideModal();
@@ -1769,7 +1955,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     const shiftSales = getFilteredSales('shift').filter(s => !s.annulled);
     const byPay = {};
     for (const pm of PAYMENTS) byPay[pm] = 0;
-    for (const s of shiftSales) byPay[s.payment] = (byPay[s.payment] || 0) + s.total;
+    for (const s of shiftSales) for (const p of salePays(s)) byPay[p.method] = (byPay[p.method] || 0) + p.amount;
 
     const movIn = db.cashbox.movements.filter(m => m.type === 'in').reduce((a, m) => a + m.amount, 0);
     const movOut = db.cashbox.movements.filter(m => m.type === 'out').reduce((a, m) => a + m.amount, 0);
@@ -1785,17 +1971,18 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
     const byPay = {};
     for (const pm of PAYMENTS) byPay[pm] = 0;
-    for (const s of validSales) byPay[s.payment] = (byPay[s.payment] || 0) + s.total;
+    for (const s of validSales) for (const p of salePays(s)) byPay[p.method] = (byPay[p.method] || 0) + p.amount;
 
     const cashInfo = calcCashbox();
     $('#sales-summary-cards').innerHTML = `
       <div class="pay-sum-card"><span>Total cobrado (${mode === 'all' ? 'histórico' : mode === 'today' ? 'hoy' : 'turno'})</span><strong>${money(validSales.reduce((a, s) => a + s.total, 0))}</strong></div>
-      <div class="pay-sum-card"><span>Efectivo esperado en caja</span><strong>${money(cashInfo.expectedCash)}</strong></div>
+      <div class="pay-sum-card"><span>Efectivo esperado en caja</span><strong>${db.settings.blindClose ? '<span class="small muted">Oculto (cierre ciego)</span>' : money(cashInfo.expectedCash)}</strong></div>
       <div class="pay-sum-card"><span>Débito / crédito</span><strong>${money(byPay['Débito / crédito'])}</strong></div>
       <div class="pay-sum-card"><span>Transferencia y Cta. Cte.</span><strong>${money(byPay['Transferencia'] + byPay['Cuenta corriente'])}</strong></div>
     `;
 
     $('#sales-count-label').textContent = `${validSales.length} activas · ${sales.length - validSales.length} anuladas`;
+    drawReports(validSales, mode);
 
     $('#sales-body').innerHTML = sales.map(s => {
       const d = new Date(s.at);
@@ -1809,7 +1996,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
             ${s.items.map(x => `${x.qty}× ${esc(x.name)}`).join(', ')}
             ${s.note ? `<div class="prodmeta">Nota: ${esc(s.note)}</div>` : ''}
           </td>
-          <td>${esc(s.place)}${s.customer ? `<div class="prodmeta">Cliente: ${esc(s.customer)}</div>` : ''}</td>
+          <td>${esc(s.place)}${s.customer ? `<div class="prodmeta">Cliente: ${esc(s.customer)}</div>` : ''}${s.payment === 'Dividido' ? `<div class="prodmeta">${esc(payLabel(s))}</div>` : ''}</td>
           <td><span class="pill ${s.annulled ? 'annul' : ''}">${s.annulled ? 'Anulada' : esc(s.payment)}</span></td>
           <td class="td-num"><b>${money(s.total)}</b></td>
           <td>
@@ -1848,6 +2035,45 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       : '<div class="empty">Sin ingresos ni retiros manuales en este turno.</div>';
   }
 
+  function drawReports(validSales, mode) {
+    const label = mode === 'all' ? 'Histórico' : mode === 'today' ? 'Hoy' : 'Turno actual';
+    $('#top-products-label').textContent = `${label} · importes antes de descuentos`;
+    const byProd = new Map();
+    for (const s of validSales) for (const x of s.items) {
+      const cur = byProd.get(x.id) || { name: db.products.find(p => p.id === x.id)?.name || String(x.name).replace(/ \(.*\)$/, ''), qty: 0, amount: 0 };
+      cur.qty += x.qty;
+      cur.amount += x.qty * x.price;
+      byProd.set(x.id, cur);
+    }
+    const top = [...byProd.values()].sort((a, b) => b.qty - a.qty || b.amount - a.amount).slice(0, 10);
+    const maxQ = Math.max(1, ...top.map(t => t.qty));
+    $('#top-products').innerHTML = top.length ? top.map((t, i) => `
+      <div class="rep-row">
+        <span><b>${i + 1}.</b> ${esc(t.name)} <small>· ${t.qty} u.</small></span>
+        <b class="num-tab">${money(t.amount)}</b>
+        <div class="rep-bar"><i style="width:${Math.round(t.qty / maxQ * 100)}%"></i></div>
+      </div>`).join('') : '<div class="empty">Sin ventas en este período.</div>';
+
+    const hours = new Map();
+    for (const s of validSales) {
+      const h = new Date(s.at).getHours();
+      const cur = hours.get(h) || { count: 0, total: 0 };
+      cur.count++; cur.total += s.total;
+      hours.set(h, cur);
+    }
+    const hs = [...hours.keys()].sort((a, b) => a - b);
+    const maxT = Math.max(1, ...[...hours.values()].map(v => v.total));
+    $('#sales-by-hour').innerHTML = hs.length ? hs.map(h => {
+      const v = hours.get(h);
+      return `
+      <div class="rep-row">
+        <span><b>${String(h).padStart(2, '0')}:00 – ${String(h + 1).padStart(2, '0')}:00</b> <small>· ${v.count} ${v.count === 1 ? 'venta' : 'ventas'}</small></span>
+        <b class="num-tab">${money(v.total)}</b>
+        <div class="rep-bar"><i style="width:${Math.round(v.total / maxT * 100)}%"></i></div>
+      </div>`;
+    }).join('') : '<div class="empty">Sin ventas en este período.</div>';
+  }
+
   function openAnnulModal(saleId) {
     const s = db.sales.find(x => x.id === saleId);
     if (!s || s.annulled) return;
@@ -1874,16 +2100,20 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     };
   }
 
-  function openCashboxModal() {
+  function openCashboxModal(reveal = false) {
     const info = calcCashbox();
+    const blind = db.settings.blindClose && !reveal;
     modal(`
       <h2>Arqueo de caja</h2>
-      <p class="msub">Control de efectivo y cierre de turno actual.</p>
+      <p class="msub">${blind ? 'Cierre ciego: contá el efectivo del cajón sin ver el monto esperado.' : 'Control de efectivo y cierre de turno actual.'}</p>
+      ${blind ? `
+      <div class="pin-warning" style="background:#eef5ee;border-color:#bcd7c2;color:#24452f">El resultado (sobrante o faltante) se muestra al cerrar el turno. El encargado puede ver el detalle con su PIN.</div>
+      ` : `
       <div class="lineitem"><span>Caja inicial</span><b class="num-tab">${money(db.cashbox.openingAmount)}</b></div>
       <div class="lineitem"><span>Ventas en efectivo</span><b class="num-tab">+${money(info.byPay['Efectivo'])}</b></div>
       <div class="lineitem"><span>Ingresos manuales</span><b class="num-tab">+${money(info.movIn)}</b></div>
       <div class="lineitem"><span>Retiros manuales</span><b class="num-tab" style="color:var(--bad)">−${money(info.movOut)}</b></div>
-      <div class="changebox"><span>Efectivo esperado en cajón</span><strong>${money(info.expectedCash)}</strong></div>
+      <div class="changebox"><span>Efectivo esperado en cajón</span><strong>${money(info.expectedCash)}</strong></div>`}
       <div class="field" style="margin-top:14px">
         <label>Efectivo contado en cajón ($)</label>
         <input id="counted-cash" type="number" min="0" placeholder="Contá el efectivo y anotalo acá" />
@@ -1895,12 +2125,15 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       </div>
       <div class="modalactions">
         <button class="secondary" id="cancel-modal">Cerrar</button>
+        ${blind ? '<button class="ghost" id="reveal-cash">Ver detalle (encargado)</button>' : ''}
         <button class="ghost" id="update-opening">Actualizar inicial</button>
         <button class="primary" id="new-shift">Iniciar nuevo turno</button>
       </div>
     `);
     $('#cancel-modal').onclick = hideModal;
+    if ($('#reveal-cash')) $('#reveal-cash').onclick = () => requirePin('Ver el efectivo esperado', () => openCashboxModal(true));
     $('#counted-cash').oninput = e => {
+      if (blind) return;
       const v = e.target.value;
       if (v === '') { $('#counted-diff').textContent = ''; return; }
       const diff = Math.round(Number(v) || 0) - info.expectedCash;
@@ -1921,6 +2154,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       const opening = Math.max(0, Math.round(Number($('#new-opening').value) || 0));
       const countedRaw = $('#counted-cash').value;
       const counted = countedRaw === '' ? null : Math.round(Number(countedRaw) || 0);
+      if (counted === null && blind) { toast('Anotá el efectivo contado para cerrar el turno.'); $('#counted-cash').focus(); return; }
       if (counted === null && !confirm('No anotaste el efectivo contado. ¿Cerrar el turno igual?')) return;
       requirePin('Cerrar turno e iniciar uno nuevo', () => {
         if (!confirm('¿Cerrar el turno actual e iniciar uno nuevo?')) return;
@@ -1933,6 +2167,18 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         db.cashbox = { openingAmount: opening, openedAt: new Date().toISOString(), movements: [] };
         save();
         toast(counted === null ? 'Nuevo turno iniciado' : `Turno cerrado · diferencia ${money(counted - info.expectedCash)}`);
+        if (counted !== null) {
+          const diff = counted - info.expectedCash;
+          modal(`
+            <h2>Resultado del cierre</h2>
+            <p class="msub">Turno cerrado. Se inició uno nuevo con ${money(opening)}.</p>
+            <div class="lineitem"><span>Efectivo esperado</span><b class="num-tab">${money(info.expectedCash)}</b></div>
+            <div class="lineitem"><span>Efectivo contado</span><b class="num-tab">${money(counted)}</b></div>
+            <div class="changebox" id="close-result"><span>${diff === 0 ? 'La caja cerró justa' : (diff > 0 ? 'Sobrante' : 'Faltante')}</span><strong style="color:${diff === 0 ? 'var(--ok)' : 'var(--bad)'}">${money(Math.abs(diff))}</strong></div>
+            <div class="modalactions"><button class="primary" id="cancel-modal">Aceptar</button></div>
+          `);
+          $('#cancel-modal').onclick = hideModal;
+        }
       });
     };
   }
@@ -1985,7 +2231,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         d.toLocaleDateString('es-AR'),
         d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }),
         s.place,
-        s.payment,
+        payLabel(s),
         s.customer || '',
         s.subtotal ?? s.total,
         s.discountAmount || 0,
@@ -2071,6 +2317,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         <label>PIN de encargado (4 a 8 números)</label>
         <input id="set-pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="${db.settings.pinHash ? 'Dejar vacío para mantener el actual' : 'Definí un PIN'}" />
       </div>
+      <label class="mod-opt" style="grid-template-columns:auto 1fr">
+        <input type="checkbox" id="set-blind" ${db.settings.blindClose ? 'checked' : ''} />
+        <span><b>Cierre de caja ciego</b><br><small class="muted">Quien cierra cuenta el efectivo sin ver cuánto debería haber.</small></span>
+      </label>
       ${db.settings.pinHash
         ? `<button type="button" class="ghost btn-sm" id="remove-pin">Quitar PIN</button>`
         : `<div class="pin-warning">Sin PIN, cualquiera puede anular ventas, cambiar precios, ajustar stock o cerrar la caja. Recomendado: definí uno.</div>`}
@@ -2096,6 +2346,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       const pin = $('#set-pin').value.trim();
       if (pin && !/^\d{4,8}$/.test(pin)) { toast('El PIN debe tener entre 4 y 8 números.'); return; }
       if (pin) db.settings.pinHash = await hashPin(pin);
+      db.settings.blindClose = $('#set-blind').checked;
       db.settings.shopName = $('#set-name').value.trim() || 'ronda.';
       db.settings.shopSub = $('#set-sub').value.trim() || 'caja & café';
       db.settings.userName = $('#set-user').value.trim() || 'Encargado';
@@ -2138,7 +2389,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     };
     $('#reset-demo').onclick = () => {
       if (!confirm('¿Restablecer todos los datos de la demo a su estado inicial?')) return;
-      db = blank();
+      db = normalizeDB(blank());
       activeTarget = 'mostrador';
       cart = [];
       cartDirty = false;
@@ -2188,7 +2439,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
     const byPay = {};
     for (const pm of PAYMENTS) byPay[pm] = 0;
-    for (const s of todayValid) byPay[s.payment] = (byPay[s.payment] || 0) + s.total;
+    for (const s of todayValid) for (const p of salePays(s)) byPay[p.method] = (byPay[p.method] || 0) + p.amount;
     $('#dash-payments').innerHTML = PAYMENTS.map(pm => `
       <div class="lineitem" style="padding:7px 0">
         <span class="small muted">${esc(pm)}</span>
@@ -2261,6 +2512,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     drawPOS();
   };
   $('#save-order').onclick = saveTableOrder;
+  $('#kitchen-btn').onclick = sendKitchen;
   $('#checkout').onclick = openCheckoutModal;
   $('#move-table-btn').onclick = openMoveTableModal;
   $('#precheck-btn').onclick = () => {
@@ -2282,8 +2534,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   $('#add-product').onclick = () => openProductModal(null);
 
   $('#sales-filter').onchange = drawSales;
-  $('#open-cashbox').onclick = openCashboxModal;
-  $('#dash-cashbox-btn').onclick = openCashboxModal;
+  $('#open-cashbox').onclick = () => openCashboxModal();
+  $('#dash-cashbox-btn').onclick = () => openCashboxModal();
   $('#add-cash-mov').onclick = () => requirePin('Registrar ingreso o retiro de efectivo', openCashMovementModal);
   $('#export-csv').onclick = exportSalesCSV;
   $('#open-settings').onclick = () => requirePin('Abrir respaldo y ajustes', openSettingsModal);

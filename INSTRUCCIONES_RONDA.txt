@@ -16,6 +16,14 @@ PIN DE ENCARGADO
 En Respaldo y ajustes podés definir un PIN de 4 a 8 números. Con PIN activo, se pide para anular ventas, editar productos y precios, ingresar mercadería, ajustar stock, registrar retiros o ingresos de efectivo, cambiar la caja inicial, cerrar el turno y abrir Respaldo y ajustes. Tres intentos fallidos bloquean 30 segundos.
 Al cerrar el turno, anotá el efectivo contado: la app muestra y guarda el sobrante o faltante.
 
+NOVEDADES
+- Adicionales: algunos productos (cafés con leche, tostados) piden elegir extras como leche de almendras o shot extra. Se editan en Productos y stock > Editar > Adicionales (uno por línea: nombre | precio).
+- Comanda de cocina: "Enviar comanda a cocina" imprime solo lo que todavía no se mandó. Cada ítem muestra "En cocina" o "sin enviar".
+- Pago dividido: al cobrar, "Dividir pago" permite repartir el total entre efectivo, tarjeta, transferencia y cuenta corriente. El arqueo cuenta solo la parte en efectivo.
+- Cierre de caja ciego: se activa en Respaldo y ajustes. Quien cierra cuenta el efectivo sin ver el monto esperado; el resultado aparece al cerrar el turno. El encargado puede ver el detalle con su PIN.
+- Reportes: en Ventas y caja, productos más vendidos y ventas por hora del período elegido.
+- Pasar de mesa y Pre-cuenta vuelven a estar visibles en el panel del pedido cuando hay una mesa abierta.
+
 DATOS Y LÍMITES
 Los cambios se guardan localmente en el navegador de esa computadora; no se sincronizan entre equipos. Hacé una copia de seguridad desde Configuración antes de borrar datos del navegador.
 
