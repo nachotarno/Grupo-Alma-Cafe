@@ -12,9 +12,17 @@ USO RÁPIDO
 
 La Mesa 03 trae un pedido de muestra de $14.100 para que puedas comparar la pantalla con la referencia. Podés modificarlo, vaciarlo o cambiar de mesa. Los productos, precios y cantidades iniciales son editables.
 
-PIN DE ENCARGADO
-En Respaldo y ajustes podés definir un PIN de 4 a 8 números. Con PIN activo, se pide para anular ventas, editar productos y precios, ingresar mercadería, ajustar stock, registrar retiros o ingresos de efectivo, cambiar la caja inicial, cerrar el turno y abrir Respaldo y ajustes. Tres intentos fallidos bloquean 30 segundos.
-Al cerrar el turno, anotá el efectivo contado: la app muestra y guarda el sobrante o faltante.
+USUARIOS Y ROLES
+La primera vez que abrís la app te pide crear el usuario encargado (nombre y PIN de 4 a 8 números). Cada persona entra eligiendo su nombre y escribiendo su PIN; las ventas quedan registradas con quien las hizo.
+- Encargado: puede todo (precios, stock, anulaciones, caja, ajustes, usuarios, plano).
+- Cajero/a: carga pedidos, cobra, cierra el turno y ve ventas y stock. Para descuentos, anulaciones, retiros o cambios de precio/stock pide el PIN de un encargado.
+- Mozo/a: carga pedidos en mesas, manda comandas e imprime la pre-cuenta. Para cobrar pide autorización.
+Usuarios y permisos: Menú > Usuarios y permisos. Para cambiar de usuario tocá tu nombre arriba o Menú > Cambiar de usuario. La sesión se cierra sola tras el tiempo de inactividad elegido en Respaldo y ajustes (15 minutos por defecto).
+Tres PIN incorrectos seguidos bloquean el ingreso 30 segundos.
+
+PLANO DEL SALÓN
+En Mesas se ven las mesas ubicadas como en el local: libre (borde punteado), ocupada (verde), pidió la cuenta (azul, después de imprimir la pre-cuenta) y más de 60 minutos (aro rojo). Tocá una mesa para abrirla en la caja.
+Editar plano (encargado): arrastrá las mesas, cambiá nombre y forma (redonda, cuadrada o larga), y agregá ambientes como Vereda o Barra. También está la vista Lista.
 
 NOVEDADES
 - Adicionales: algunos productos (cafés con leche, tostados) piden elegir extras como leche de almendras o shot extra. Se editan en Productos y stock > Editar > Adicionales (uno por línea: nombre | precio).

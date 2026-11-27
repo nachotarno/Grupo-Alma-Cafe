@@ -1,6 +1,6 @@
 # Grupo Alma Café — Ronda (caja y pedidos)
 
-App de caja y pedidos para cafetería: mostrador y mesas, cobros, stock, arqueo de caja y PIN de encargado.
+App de caja y pedidos para cafetería: mostrador y mesas, cobros, stock, arqueo de caja, usuarios con roles y plano del salón.
 
 **App publicada:** https://nachotarno.github.io/Grupo-Alma-Cafe/
 
@@ -10,7 +10,7 @@ App de caja y pedidos para cafetería: mostrador y mesas, cobros, stock, arqueo 
 
 Con cada cambio que se sube a `main`, GitHub Actions:
 
-1. **Prueba la app** en computadora y en celular (Playwright): ventas, stock, anulaciones, cuenta corriente, arqueo, PIN de encargado, respaldos maliciosos, CSV, diseño y accesibilidad.
+1. **Prueba la app** en computadora y en celular (Playwright): ventas, stock, anulaciones, cuenta corriente, arqueo, usuarios y roles, plano del salón, respaldos maliciosos, CSV, diseño y accesibilidad.
 2. **Mide rendimiento y buenas prácticas** con Lighthouse (solo informa, no bloquea).
 3. **Publica la app** en GitHub Pages **solo si las pruebas pasan**.
 

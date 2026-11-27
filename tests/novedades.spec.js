@@ -111,15 +111,16 @@ test('cierre ciego: no muestra lo esperado y da el resultado al cerrar', async (
   await expect(page.locator('#close-result')).toContainText('500');
 });
 
-test('cierre ciego: el encargado ve el detalle con PIN', async ({ page }) => {
+test('cierre ciego: el cajero no ve el detalle sin el PIN del encargado', async ({ page }) => {
   await h.abrirAjustes(page);
   await page.check('#set-blind');
-  await page.fill('#set-pin', '4821');
   await page.click('#save-settings');
+  await h.crearUsuario(page, 'Caja', 'cajero', '5555');
+  await h.entrarComo(page, 'Caja', '5555');
   await h.irA(page, 'ventas');
   await page.click('#open-cashbox');
   await page.click('#reveal-cash');
-  await h.ingresarPin(page, '4821');
+  await h.ingresarPin(page, h.ENCARGADO.pin);
   await expect(page.locator('#modal')).toContainText('Efectivo esperado en cajón');
 });
 

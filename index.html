@@ -439,6 +439,74 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     .cartactions button{font-size:21px;min-height:68px;line-height:1.15}
     .cartactions #checkout{flex:1.45}
     .cart-toggle{display:none}
+    /* ===== Login y usuarios ===== */
+    .login{position:fixed;inset:0;z-index:80;background:#482315;display:grid;place-items:center;padding:20px;overflow:auto}
+    .login[hidden]{display:none}
+    .login-card{width:min(560px,100%);background:#fffaf1;border-radius:18px;padding:26px 24px;box-shadow:0 20px 50px #0004}
+    .login-brand{font:700 40px/1 Georgia,"Times New Roman",serif;color:#482315;text-align:center;letter-spacing:-1px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .login-card h1{font-size:20px;text-align:center;margin:6px 0 18px}
+    .user-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+    .user-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border:1px solid #e5d2b7;border-radius:14px;background:#fff;cursor:pointer;min-height:120px}
+    .user-tile:hover,.user-tile:focus-visible{border-color:#174c2d;box-shadow:0 0 0 2px #174c2d33}
+    .user-av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;background:#f1e2ce;color:#5a2e17}
+    .user-tile b{font-size:15px}
+    .role-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#8a7a6a}
+    .pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px auto 6px;max-width:300px}
+    .pinpad button{min-height:56px;font-size:22px;font-weight:700;border-radius:12px;border:1px solid #e5d2b7;background:#fff;cursor:pointer}
+    .pinpad button.pk-ok{background:#174c2d;color:#fff;border-color:#174c2d;font-size:16px}
+    .pin-display{display:block;margin:0 auto;max-width:300px;width:100%;text-align:center;font-size:26px;letter-spacing:8px;padding:10px;border:1px solid #d6c5ae;border-radius:12px;background:#fff}
+    .login-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+    .meta-pill.cashier{cursor:pointer}
+    button:disabled,button[disabled]{opacity:.45;cursor:not-allowed}
+    .meta-pill.cashier .role-tag{color:inherit;opacity:.75;margin-left:6px}
+    .user-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+    .user-row .user-av{width:36px;height:36px;font-size:14px}
+    .perm-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+    .perm-table th,.perm-table td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:center}
+    .perm-table td:first-child,.perm-table th:first-child{text-align:left}
+    /* ===== Plano del salón ===== */
+    .floor-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .area-tabs{display:flex;gap:6px;flex-wrap:wrap}
+    .area-tabs button{border:1px solid #e5d2b7;background:#f8eddd;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;min-height:40px}
+    .area-tabs button.active{background:#482315;color:#fff;border-color:#482315}
+    .floor-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+    .floor-wrap.editing{grid-template-columns:minmax(0,1fr) 260px}
+    .floor{position:relative;width:100%;aspect-ratio:16/10;min-height:340px;border:1px solid #e5d2b7;border-radius:16px;overflow:hidden;
+      background-color:#fbf4ea;background-image:radial-gradient(#e2d2bb 1px,transparent 1px);background-size:22px 22px}
+    .floor.editing{outline:2px dashed #b8641f;outline-offset:-6px;touch-action:none}
+    .ftable{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+      border:2px solid #d9c7ad;background:#fffaf3;color:#281b12;cursor:pointer;padding:4px;text-align:center;line-height:1.1;user-select:none;
+      width:clamp(70px,11%,118px);aspect-ratio:1/1;border-radius:14px;box-shadow:0 2px 6px #4e2e1514}
+    .ftable.shape-round{border-radius:50%}
+    .ftable.shape-rect{width:clamp(110px,19%,190px);aspect-ratio:2/1}
+    .ftable .ft-name{font-weight:800;font-size:13px}
+    .ftable .ft-total{font-weight:800;font-size:13px}
+    .ftable .ft-sub{font-size:11px;opacity:.8}
+    .ftable.st-free{border-style:dashed}
+    .ftable.st-busy{background:#e7f1e8;border-color:#5f9b6b}
+    .ftable.st-bill{background:#e3ecfa;border-color:#5b7fc4}
+    .ftable.late{box-shadow:0 0 0 4px #be4f4955}
+    .ftable .ft-badge{position:absolute;top:-8px;right:-8px;background:#b8641f;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:3px 6px;white-space:nowrap}
+    .ftable.sel{outline:3px solid #b8641f;outline-offset:3px}
+    .floor.editing .ftable{cursor:grab}
+    .floor.editing .ftable:active{cursor:grabbing}
+    .floor-side{background:#fffaf3;border:1px solid #e5d2b7;border-radius:14px;padding:14px}
+    .floor-side h3{margin:0 0 10px;font-size:15px}
+    .floor-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;color:#6f6256}
+    .floor-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid #d9c7ad;vertical-align:-3px;margin-right:5px}
+    .floor-legend .lg-busy{background:#e7f1e8;border-color:#5f9b6b}
+    .floor-legend .lg-bill{background:#e3ecfa;border-color:#5b7fc4}
+    .floor-legend .lg-late{box-shadow:0 0 0 3px #be4f4955}
+    .floor-legend .lg-free{border-style:dashed}
+    @media(max-width:760px){
+      .meta-pill.cashier .role-tag{display:none}
+      .meta-pill#clock{display:none}
+      .floor{aspect-ratio:3/4;min-height:420px}
+      .floor-wrap.editing{grid-template-columns:1fr}
+      .ftable{width:clamp(60px,20%,96px)}
+      .ftable.shape-rect{width:clamp(96px,34%,150px)}
+      .ftable .ft-name,.ftable .ft-total{font-size:12px}
+    }
     /* Adicionales */
     .mod-opt{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;min-height:48px;background:#fffaf3}
     .mod-opt input{width:20px;height:20px}
@@ -549,6 +617,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         <svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
         <span>Respaldo y ajustes</span>
       </button>
+      <button type="button" class="nav-extra" id="nav-users">
+        <svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Usuarios y permisos</span>
+      </button>
+      <button type="button" class="nav-extra" id="nav-logout">
+        <svg class="ico-svg" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Cambiar de usuario</span>
+      </button>
     </nav>
 
     <div class="rail-foot">
@@ -569,7 +645,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       </div>
       <div class="top-right">
         <div class="meta-pill shift-open"><span class="live-dot"></span>Turno abierto</div>
-        <div class="meta-pill cashier"><span id="shift-user">Lucía</span></div>
+        <button type="button" class="meta-pill cashier" id="user-pill" title="Cambiar de usuario"><span id="shift-user">—</span></button>
         <div class="meta-pill" id="clock"></div>
       </div>
     </header>
@@ -674,15 +750,31 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         <div class="panelhead">
           <div>
             <h2>Mesas del salón</h2>
-            <span class="small muted">Tocá una mesa para cargar consumo, trasladarla o cerrar la cuenta.</span>
+            <span class="small muted" id="floor-help">Tocá una mesa para cargar consumo, trasladarla o cerrar la cuenta.</span>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
             <span class="badge" id="table-summary"></span>
-            <button class="ghost btn-sm" id="config-tables">Editar mesas</button>
+            <div class="area-tabs" role="group" aria-label="Vista">
+              <button type="button" id="view-plan">Plano</button>
+              <button type="button" id="view-list">Lista</button>
+            </div>
+            <button class="ghost btn-sm" id="edit-plan">Editar plano</button>
+            <button class="ghost btn-sm" id="config-tables">Renombrar mesas</button>
             <button class="primary btn-sm" id="add-table">+ Nueva mesa</button>
           </div>
         </div>
-        <div class="tables" id="all-tables"></div>
+        <div class="floor-toolbar">
+          <div class="area-tabs" id="area-tabs" role="tablist" aria-label="Ambientes"></div>
+        </div>
+        <div class="floor-wrap" id="floor-wrap">
+          <div class="floor" id="floor" aria-label="Plano del salón"></div>
+          <aside class="floor-side hidden" id="floor-side"></aside>
+        </div>
+        <div class="floor-legend" id="floor-legend">
+          <span><i class="lg-free"></i>Libre</span><span><i class="lg-busy"></i>Ocupada</span>
+          <span><i class="lg-bill"></i>Pidió la cuenta</span><span><i class="lg-late"></i>Más de 60 min</span>
+        </div>
+        <div class="tables hidden" id="all-tables"></div>
       </div>
     </section>
 
@@ -770,6 +862,13 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   </main>
 </div>
 
+<div class="login" id="login-screen" hidden>
+  <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="login-brand" id="login-brand">Ronda</div>
+    <h1 id="login-title">¿Quién sos?</h1>
+    <div id="login-body"></div>
+  </div>
+</div>
 <div class="modalbg" id="modalbg"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
 <div id="print-area"></div>
@@ -822,6 +921,36 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   const TOAST_MODS = [{ name: 'Extra queso', price: 800 }, { name: 'Pan integral', price: 0 }];
   const DEFAULT_MODS = { 2: MILK_MODS, 3: MILK_MODS, 4: MILK_MODS, 5: MILK_MODS, 1: [{ name: 'Shot extra', price: 900 }, { name: 'Para llevar', price: 0 }], 12: TOAST_MODS, 13: TOAST_MODS, 14: TOAST_MODS };
   initialProducts.forEach(p => { if (DEFAULT_MODS[p.id]) p.mods = DEFAULT_MODS[p.id]; });
+
+  // ---------- ROLES Y PERMISOS ----------
+  const ROLES = {
+    encargado: 'Encargado',
+    cajero: 'Cajero/a',
+    mozo: 'Mozo/a'
+  };
+  const PERMS = {
+    cobrar: 'Cobrar',
+    descuentos: 'Aplicar descuentos',
+    anular: 'Anular ventas',
+    productos: 'Editar productos y precios',
+    stock: 'Ingresar y ajustar stock',
+    caja_mov: 'Ingresos y retiros de efectivo',
+    caja_inicial: 'Cambiar la caja inicial',
+    cerrar_turno: 'Cerrar el turno',
+    ver_esperado: 'Ver el efectivo esperado',
+    ventas_ver: 'Ver ventas, caja y reportes',
+    stock_ver: 'Ver productos y stock',
+    resumen_ver: 'Ver el resumen',
+    plano: 'Editar el plano y las mesas',
+    ajustes: 'Respaldo y ajustes',
+    usuarios: 'Usuarios y permisos'
+  };
+  const ROLE_PERMS = {
+    encargado: Object.keys(PERMS),
+    cajero: ['cobrar', 'cerrar_turno', 'ventas_ver', 'stock_ver', 'resumen_ver'],
+    mozo: []
+  };
+  const roleCan = (role, perm) => (ROLE_PERMS[role] || []).includes(perm);
 
   const todayStartIso = () => {
     const d = new Date();
@@ -909,6 +1038,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     it.k = lineKey(it);
     return it;
   };
+  const SHAPES = ['round', 'square', 'rect'];
+  const autoPos = i => ({ x: 14 + (i % 4) * 24, y: Math.min(88, 20 + Math.floor(i / 4) * 30) });
   const cleanPayments = p => (Array.isArray(p) ? p : [])
     .filter(x => PAYMENTS.includes(x?.method))
     .map(x => ({ method: x.method, amount: Math.max(0, num(x.amount)) }));
@@ -925,8 +1056,23 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       shopSub: str(st.shopSub, base.settings.shopSub, 80),
       userName: str(st.userName, base.settings.userName, 60),
       pinHash: typeof st.pinHash === 'string' && /^[0-9a-f]{8,64}$/i.test(st.pinHash) ? st.pinHash : '',
-      blindClose: !!st.blindClose
+      blindClose: !!st.blindClose,
+      autoLockMin: Math.min(120, Math.max(0, int(st.autoLockMin, 15)))
     };
+    // Usuarios (con migración del PIN único anterior)
+    out.users = (Array.isArray(d.users) ? d.users : []).map((u, i) => ({
+      id: int(u?.id, i + 1), name: str(u?.name, 'Usuario', 30).trim() || 'Usuario',
+      role: ROLES[u?.role] ? u.role : 'mozo',
+      pinHash: typeof u?.pinHash === 'string' && /^[0-9a-f]{8,64}$/i.test(u.pinHash) ? u.pinHash : ''
+    })).filter(u => u.pinHash);
+    if (!out.users.length && out.settings.pinHash) {
+      out.users = [{ id: 1, name: str(st.userName, 'Encargado', 30) || 'Encargado', role: 'encargado', pinHash: out.settings.pinHash }];
+    }
+    out.nextUserId = Math.max(int(d.nextUserId), Math.max(0, ...out.users.map(u => u.id)) + 1);
+    // Ambientes del salón
+    out.areas = (Array.isArray(d.areas) && d.areas.length ? d.areas : [{ id: 1, name: 'Salón' }])
+      .map((a, i) => ({ id: int(a?.id, i + 1), name: str(a?.name, 'Salón', 30) }));
+    out.nextAreaId = Math.max(int(d.nextAreaId), Math.max(0, ...out.areas.map(a => a.id)) + 1);
     const cb = d.cashbox || {};
     out.cashbox = {
       openingAmount: Math.max(0, int(cb.openingAmount)),
@@ -939,8 +1085,19 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     out.tables = (Array.isArray(d.tables) && d.tables.length ? d.tables : base.tables).map((t, i) => {
       const id = int(t?.id, i + 1);
       const items = Array.isArray(t?.items) ? t.items.map(cleanItem) : [];
-      return { id, name: str(t?.name, `Mesa ${String(id).padStart(2, '0')}`, 40), items, note: str(t?.note, '', 200), openedAt: isoOr(t?.openedAt, items.length ? new Date().toISOString() : null) };
+      const pos = autoPos(i);
+      return {
+        id, name: str(t?.name, `Mesa ${String(id).padStart(2, '0')}`, 40), items, note: str(t?.note, '', 200),
+        openedAt: isoOr(t?.openedAt, items.length ? new Date().toISOString() : null),
+        precheckAt: items.length ? isoOr(t?.precheckAt, null) : null,
+        area: int(t?.area, 1),
+        x: Math.min(95, Math.max(5, num(t?.x, pos.x))),
+        y: Math.min(93, Math.max(7, num(t?.y, pos.y))),
+        shape: SHAPES.includes(t?.shape) ? t.shape : (id <= 4 ? 'round' : 'square')
+      };
     });
+    const areaIds = out.areas.map(a => a.id);
+    out.tables.forEach(t => { if (!areaIds.includes(t.area)) t.area = areaIds[0]; });
     out.products = (Array.isArray(d.products) ? d.products : base.products).map(p => {
       const prod = {
         id: int(p?.id), name: str(p?.name, 'Producto', 80), category: str(p?.category, 'Otros', 40),
@@ -954,7 +1111,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       id: int(x?.id), at: isoOr(x?.at, new Date().toISOString()), items: Array.isArray(x?.items) ? x.items.map(cleanItem) : [],
       place: str(x?.place, 'Mostrador', 40), payment: (PAYMENTS.includes(x?.payment) || x?.payment === 'Dividido') ? x.payment : 'Efectivo',
       payments: cleanPayments(x?.payments),
-      customer: str(x?.customer, '', 80), subtotal: num(x?.subtotal ?? x?.total), discountPct: Math.min(100, Math.max(0, num(x?.discountPct))),
+      customer: str(x?.customer, '', 80), user: str(x?.user, '', 30), subtotal: num(x?.subtotal ?? x?.total), discountPct: Math.min(100, Math.max(0, num(x?.discountPct))),
       discountAmount: Math.max(0, num(x?.discountAmount)), total: Math.max(0, num(x?.total)), note: str(x?.note, '', 200), annulled: !!x?.annulled
     }));
     out.shiftLog = (Array.isArray(d.shiftLog) ? d.shiftLog : []).slice(0, 200).map(l => ({
@@ -1091,29 +1248,233 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
   let pinFails = 0;
   let pinLockedUntil = 0;
-  function requirePin(label, onOk) {
-    if (!db.settings.pinHash) { onOk(); return; }
+  let currentUser = null;
+  const SESSION_KEY = 'ronda-sesion';
+  const can = perm => !!currentUser && roleCan(currentUser.role, perm);
+  const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
+
+  // Verifica un PIN con bloqueo por intentos fallidos
+  async function checkPin(user, pin) {
+    if (Date.now() < pinLockedUntil) { toast('Demasiados intentos. Esperá unos segundos.'); return false; }
+    if (user && (await hashPin(pin)) === user.pinHash) { pinFails = 0; return true; }
+    pinFails++;
+    if (pinFails >= 3) { pinLockedUntil = Date.now() + 30000; pinFails = 0; toast('PIN incorrecto. Bloqueado 30 segundos.'); }
+    else toast('PIN incorrecto');
+    return false;
+  }
+
+  // Ejecuta la acción si el usuario tiene permiso; si no, pide la autorización de alguien que lo tenga
+  function requirePerm(perm, label, onOk) {
+    if (can(perm)) { onOk(); return; }
+    const auth = db.users.filter(u => roleCan(u.role, perm));
+    if (!auth.length) { toast('Ningún usuario tiene este permiso.'); return; }
+    const roles = [...new Set(auth.map(u => ROLES[u.role].toLowerCase()))].join(' o ');
     modal(`
-      <h2>Autorización de encargado</h2>
-      <p class="msub">${esc(label)}</p>
-      <div class="field"><label>PIN</label><input id="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="8" /></div>
+      <h2>Autorización requerida</h2>
+      <p class="msub">${esc(label)}. ${currentUser ? `${esc(currentUser.name)} (${esc(ROLES[currentUser.role])}) no tiene este permiso.` : ''} Pedí a un ${esc(roles)} que ingrese su PIN.</p>
+      <div class="field"><label for="auth-user">Autoriza</label>
+        <select id="auth-user" class="select">${auth.map(u => `<option value="${u.id}">${esc(u.name)} · ${esc(ROLES[u.role])}</option>`).join('')}</select>
+      </div>
+      <div class="field"><label for="pin-input">PIN</label><input id="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="8" /></div>
       <div class="modalactions">
         <button class="secondary" id="cancel-modal">Cancelar</button>
         <button class="primary" id="pin-ok">Autorizar</button>
       </div>
     `);
+    $('#pin-input').focus();
     $('#cancel-modal').onclick = hideModal;
     const go = async () => {
-      if (Date.now() < pinLockedUntil) { toast('Demasiados intentos. Esperá unos segundos.'); return; }
-      const ok = (await hashPin($('#pin-input').value)) === db.settings.pinHash;
-      if (ok) { pinFails = 0; hideModal(); onOk(); return; }
-      pinFails++;
-      $('#pin-input').value = '';
-      if (pinFails >= 3) { pinLockedUntil = Date.now() + 30000; pinFails = 0; toast('PIN incorrecto. Bloqueado 30 segundos.'); }
-      else toast('PIN incorrecto');
+      const u = db.users.find(x => x.id === Number($('#auth-user').value));
+      if (await checkPin(u, $('#pin-input').value)) { hideModal(); onOk(); return; }
+      if ($('#pin-input')) $('#pin-input').value = '';
     };
     $('#pin-ok').onclick = go;
     $('#pin-input').onkeydown = e => { if (e.key === 'Enter') go(); };
+  }
+
+  // ---------- PANTALLA DE INGRESO ----------
+  const loginScreen = () => $('#login-screen');
+  function showLogin() {
+    hideModal();
+    $('#login-brand').textContent = db.settings.shopName || 'Ronda';
+    loginScreen().hidden = false;
+    if (!db.users.length) renderSetup(); else renderUserPick();
+  }
+
+  function renderSetup() {
+    $('#login-title').textContent = 'Configuración inicial';
+    $('#login-body').innerHTML = `
+      <p class="msub" style="text-align:center">Creá el usuario <b>encargado</b>. Después vas a poder sumar cajeros y mozos.</p>
+      <div class="field"><label for="setup-shop">Nombre del local</label><input id="setup-shop" maxlength="60" value="${esc(db.settings.shopName || '')}" /></div>
+      <div class="field"><label for="setup-name">Tu nombre</label><input id="setup-name" maxlength="30" placeholder="Ej. Lucía" /></div>
+      <div class="field-row">
+        <div class="field"><label for="setup-pin">PIN (4 a 8 números)</label><input id="setup-pin" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" /></div>
+        <div class="field"><label for="setup-pin2">Repetir PIN</label><input id="setup-pin2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" /></div>
+      </div>
+      <div class="login-actions"><span></span><button class="primary" id="setup-ok">Crear y entrar</button></div>`;
+    $('#setup-name').focus();
+    $('#setup-ok').onclick = async () => {
+      const name = $('#setup-name').value.trim();
+      const pin = $('#setup-pin').value.trim();
+      if (!name) { toast('Escribí tu nombre.'); return; }
+      if (!/^\d{4,8}$/.test(pin)) { toast('El PIN debe tener entre 4 y 8 números.'); return; }
+      if (pin !== $('#setup-pin2').value.trim()) { toast('Los PIN no coinciden.'); return; }
+      const user = { id: db.nextUserId++, name, role: 'encargado', pinHash: await hashPin(pin) };
+      db.users.push(user);
+      db.settings.shopName = $('#setup-shop').value.trim() || db.settings.shopName;
+      persist();
+      applyBrand();
+      loginAs(user);
+    };
+  }
+
+  function renderUserPick() {
+    $('#login-title').textContent = '¿Quién sos?';
+    $('#login-body').innerHTML = `<div class="user-grid">${db.users.map(u => `
+      <button type="button" class="user-tile" data-login="${u.id}">
+        <span class="user-av" aria-hidden="true">${esc(initials(u.name))}</span>
+        <b>${esc(u.name)}</b><span class="role-tag">${esc(ROLES[u.role])}</span>
+      </button>`).join('')}</div>`;
+    $$('[data-login]').forEach(b => b.onclick = () => renderPinPad(db.users.find(u => u.id === Number(b.dataset.login))));
+  }
+
+  function renderPinPad(user) {
+    $('#login-title').textContent = `Hola, ${user.name}`;
+    $('#login-body').innerHTML = `
+      <label for="login-pin" class="small muted" style="display:block;text-align:center;margin-bottom:6px">Ingresá tu PIN</label>
+      <input id="login-pin" class="pin-display" type="password" inputmode="numeric" maxlength="8" autocomplete="off" />
+      <div class="pinpad">
+        ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-pk="${n}">${n}</button>`).join('')}
+        <button type="button" data-pk="del" aria-label="Borrar">⌫</button>
+        <button type="button" data-pk="0">0</button>
+        <button type="button" class="pk-ok" data-pk="ok">Entrar</button>
+      </div>
+      <div class="login-actions"><button class="ghost btn-sm" id="login-back">← Cambiar usuario</button><span></span></div>`;
+    const inp = $('#login-pin');
+    inp.focus();
+    const go = async () => { if (await checkPin(user, inp.value)) loginAs(user); else inp.value = ''; };
+    $$('[data-pk]').forEach(b => b.onclick = () => {
+      const k = b.dataset.pk;
+      if (k === 'ok') go();
+      else if (k === 'del') inp.value = inp.value.slice(0, -1);
+      else if (inp.value.length < 8) inp.value += k;
+      inp.focus();
+    });
+    inp.onkeydown = e => { if (e.key === 'Enter') go(); };
+    $('#login-back').onclick = renderUserPick;
+  }
+
+  function loginAs(user) {
+    currentUser = user;
+    try { sessionStorage.setItem(SESSION_KEY, String(user.id)); } catch {}
+    loginScreen().hidden = true;
+    lastActivity = Date.now();
+    currentPage = user.role === 'mozo' ? 'mesas' : 'caja';
+    applyRole();
+    toast(`Hola, ${user.name}`);
+  }
+
+  function logout() {
+    currentUser = null;
+    try { sessionStorage.removeItem(SESSION_KEY); } catch {}
+    $('.rail').classList.remove('menu-open');
+    showLogin();
+  }
+
+  const PAGE_PERM = { inicio: 'resumen_ver', stock: 'stock_ver', ventas: 'ventas_ver' };
+  const pageAllowed = p => !PAGE_PERM[p] || can(PAGE_PERM[p]);
+  function applyRole() {
+    $('#shift-user').innerHTML = currentUser ? `${esc(currentUser.name)}<span class="role-tag">${esc(ROLES[currentUser.role])}</span>` : '—';
+    $$('.nav button[data-page]').forEach(b => b.classList.toggle('hidden', !pageAllowed(b.dataset.page)));
+    $('#nav-users').classList.toggle('hidden', !can('usuarios'));
+    $('#nav-settings').classList.toggle('hidden', !can('ajustes'));
+    setPage(pageAllowed(currentPage) ? currentPage : (currentUser?.role === 'mozo' ? 'mesas' : 'caja'));
+  }
+
+  // Bloqueo automático por inactividad
+  let lastActivity = Date.now();
+  ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { lastActivity = Date.now(); }, true));
+  setInterval(() => {
+    const min = db.settings.autoLockMin;
+    if (currentUser && min > 0 && Date.now() - lastActivity > min * 60000) {
+      logout();
+      toast('Sesión cerrada por inactividad');
+    }
+  }, 20000);
+
+  // ---------- USUARIOS Y PERMISOS ----------
+  function openUsersModal() {
+    const encargados = db.users.filter(u => u.role === 'encargado').length;
+    modal(`
+      <h2>Usuarios y permisos</h2>
+      <p class="msub">Cada persona entra con su PIN. Las ventas quedan registradas con su nombre.</p>
+      <div>${db.users.map(u => `
+        <div class="user-row">
+          <span class="user-av" aria-hidden="true">${esc(initials(u.name))}</span>
+          <span><b>${esc(u.name)}</b>${u.id === currentUser?.id ? ' <small class="muted">(vos)</small>' : ''}<br><span class="role-tag">${esc(ROLES[u.role])}</span></span>
+          <button type="button" class="ghost btn-sm" data-uedit="${u.id}">Editar</button>
+          <button type="button" class="danger btn-sm" data-udel="${u.id}" ${(u.id === currentUser?.id || (u.role === 'encargado' && encargados <= 1)) ? 'disabled' : ''}>Quitar</button>
+        </div>`).join('')}
+      </div>
+      <button type="button" class="secondary btn-sm" id="user-add" style="margin-top:12px">+ Agregar usuario</button>
+      <details style="margin-top:14px"><summary class="small"><b>Qué puede hacer cada rol</b></summary>
+        <table class="perm-table">
+          <thead><tr><th>Permiso</th>${Object.values(ROLES).map(r => `<th>${esc(r)}</th>`).join('')}</tr></thead>
+          <tbody>
+            <tr><td>Cargar pedidos, mesas y comandas</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            ${Object.entries(PERMS).map(([k, v]) => `<tr><td>${esc(v)}</td>${Object.keys(ROLES).map(r => `<td>${roleCan(r, k) ? '✓' : '—'}</td>`).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+        <p class="small muted">Si alguien no tiene un permiso, la app pide el PIN de quien sí lo tenga.</p>
+      </details>
+      <div class="modalactions"><button class="primary" id="cancel-modal">Listo</button></div>
+    `);
+    $('#cancel-modal').onclick = hideModal;
+    $('#user-add').onclick = () => openUserForm(null);
+    $$('[data-uedit]').forEach(b => b.onclick = () => openUserForm(db.users.find(u => u.id === Number(b.dataset.uedit))));
+    $$('[data-udel]').forEach(b => b.onclick = () => {
+      const u = db.users.find(x => x.id === Number(b.dataset.udel));
+      if (!u || !confirm(`¿Quitar a ${u.name}? Ya no va a poder ingresar.`)) return;
+      db.users = db.users.filter(x => x.id !== u.id);
+      persist();
+      openUsersModal();
+    });
+  }
+
+  function openUserForm(user) {
+    const lastEnc = user && user.role === 'encargado' && db.users.filter(u => u.role === 'encargado').length <= 1;
+    modal(`
+      <h2>${user ? 'Editar usuario' : 'Nuevo usuario'}</h2>
+      <div class="field"><label for="u-name">Nombre</label><input id="u-name" maxlength="30" value="${esc(user?.name || '')}" /></div>
+      <div class="field"><label for="u-role">Rol</label>
+        <select id="u-role" class="select" ${lastEnc ? 'disabled' : ''}>${Object.entries(ROLES).map(([k, v]) => `<option value="${k}" ${(user?.role || 'cajero') === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>
+        ${lastEnc ? '<small class="muted">Debe quedar al menos un encargado.</small>' : ''}
+      </div>
+      <div class="field"><label for="u-pin">${user ? 'Nuevo PIN (vacío para mantenerlo)' : 'PIN (4 a 8 números)'}</label>
+        <input id="u-pin" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" /></div>
+      <div class="modalactions">
+        <button class="secondary" id="cancel-modal">Volver</button>
+        <button class="primary" id="u-save">${user ? 'Guardar' : 'Crear usuario'}</button>
+      </div>
+    `);
+    $('#cancel-modal').onclick = openUsersModal;
+    $('#u-save').onclick = async () => {
+      const name = $('#u-name').value.trim();
+      const pin = $('#u-pin').value.trim();
+      if (!name) { toast('Escribí el nombre.'); return; }
+      if ((!user || pin) && !/^\d{4,8}$/.test(pin)) { toast('El PIN debe tener entre 4 y 8 números.'); return; }
+      const role = lastEnc ? 'encargado' : $('#u-role').value;
+      if (user) {
+        user.name = name; user.role = role;
+        if (pin) user.pinHash = await hashPin(pin);
+        if (user.id === currentUser?.id) { currentUser = user; applyRole(); }
+      } else {
+        db.users.push({ id: db.nextUserId++, name, role, pinHash: await hashPin(pin) });
+      }
+      persist();
+      toast(user ? 'Usuario actualizado' : 'Usuario creado');
+      openUsersModal();
+    };
   }
 
   const headings = {
@@ -1136,7 +1497,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   function applyBrand() {
     $('#brand-name').textContent = db.settings.shopName || 'Ronda';
     $('#brand-sub').textContent = db.settings.shopSub || 'caja & café';
-    $('#shift-user').textContent = db.settings.userName || 'Encargado';
+    if (currentUser) $('#shift-user').innerHTML = `${esc(currentUser.name)}<span class="role-tag">${esc(ROLES[currentUser.role])}</span>`;
     // Nombres largos: achicar la letra del logo
     layoutHeader();
   }
@@ -1216,6 +1577,159 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     }).join('');
   }
 
+  // ---------- PLANO DEL SALÓN ----------
+  let currentArea = null;
+  let editingPlan = false;
+  let selTable = null;
+  let tableView = (() => { try { return localStorage.getItem('ronda-vista-mesas') || 'plan'; } catch { return 'plan'; } })();
+
+  function tableState(t) {
+    if (!t.items.length) return 'free';
+    return t.precheckAt ? 'bill' : 'busy';
+  }
+  const tableLate = t => t.items.length && t.openedAt && (Date.now() - new Date(t.openedAt).getTime()) > 60 * 60000;
+  const unsentCount = t => t.items.some(x => x.sent) ? t.items.reduce((a, x) => a + Math.max(0, x.qty - (x.sent || 0)), 0) : 0;
+
+  function drawFloor() {
+    if (!db.areas.some(a => a.id === currentArea)) currentArea = db.areas[0].id;
+    $('#view-plan').classList.toggle('active', tableView === 'plan');
+    $('#view-list').classList.toggle('active', tableView === 'list');
+    const plan = tableView === 'plan';
+    $('#floor-wrap').classList.toggle('hidden', !plan);
+    $('#floor-legend').classList.toggle('hidden', !plan);
+    $('#all-tables').classList.toggle('hidden', plan);
+    $('#area-tabs').parentElement.classList.toggle('hidden', !plan);
+    $('#edit-plan').classList.toggle('hidden', !plan);
+    $('#edit-plan').textContent = editingPlan ? 'Terminar edición' : 'Editar plano';
+    $('#floor-help').textContent = editingPlan
+      ? 'Arrastrá las mesas a su lugar. Tocá una para cambiar nombre, forma o ambiente.'
+      : 'Tocá una mesa para cargar consumo, trasladarla o cerrar la cuenta.';
+
+    $('#area-tabs').innerHTML = db.areas.map(a => {
+      const ts = db.tables.filter(t => t.area === a.id);
+      const occ = ts.filter(t => t.items.length).length;
+      return `<button type="button" role="tab" aria-selected="${a.id === currentArea}" class="${a.id === currentArea ? 'active' : ''}" data-area="${a.id}">${esc(a.name)} <small>${occ}/${ts.length}</small></button>`;
+    }).join('') + (editingPlan ? '<button type="button" id="area-add">+ Ambiente</button>' : '');
+    $$('[data-area]').forEach(b => b.onclick = () => { currentArea = Number(b.dataset.area); selTable = null; drawFloor(); });
+    if ($('#area-add')) $('#area-add').onclick = () => {
+      const a = { id: db.nextAreaId++, name: `Ambiente ${db.areas.length + 1}` };
+      db.areas.push(a); currentArea = a.id; selTable = null; persist(); drawFloor();
+    };
+
+    const floor = $('#floor');
+    floor.classList.toggle('editing', editingPlan);
+    $('#floor-wrap').classList.toggle('editing', editingPlan);
+    const tables = db.tables.filter(t => t.area === currentArea);
+    floor.innerHTML = tables.map(t => {
+      const st = tableState(t);
+      const pend = unsentCount(t);
+      const label = st === 'free' ? 'libre' : st === 'bill' ? 'pidió la cuenta' : 'ocupada';
+      return `
+        <button type="button" class="ftable shape-${t.shape} st-${st} ${tableLate(t) ? 'late' : ''} ${editingPlan && selTable === t.id ? 'sel' : ''}"
+          data-ftable="${t.id}" style="left:${t.x}%;top:${t.y}%" aria-label="${esc(t.name)}, ${label}${t.items.length ? ', ' + money(itemsTotal(t.items)) : ''}">
+          <span class="ft-name">${esc(t.name)}</span>
+          ${t.items.length
+            ? `<span class="ft-total num-tab">${money(itemsTotal(t.items))}</span><span class="ft-sub">${st === 'bill' ? 'Cuenta' : elapsedText(t.openedAt)}</span>`
+            : '<span class="ft-sub">Libre</span>'}
+          ${pend ? `<span class="ft-badge">${pend} sin enviar</span>` : ''}
+        </button>`;
+    }).join('') || '<div class="empty" style="position:absolute;inset:0;display:grid;place-items:center">Sin mesas en este ambiente.</div>';
+
+    $$('[data-ftable]').forEach(el => {
+      const id = Number(el.dataset.ftable);
+      if (!editingPlan) {
+        el.onclick = () => { setPage('caja'); loadTarget('table-' + id); };
+        return;
+      }
+      el.onpointerdown = e => {
+        e.preventDefault();
+        el.setPointerCapture(e.pointerId);
+        const rect = floor.getBoundingClientRect();
+        const t = db.tables.find(x => x.id === id);
+        let moved = false;
+        const sx = e.clientX, sy = e.clientY;
+        el.onpointermove = ev => {
+          if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 4) return;
+          moved = true;
+          t.x = Math.round(Math.min(95, Math.max(5, (ev.clientX - rect.left) / rect.width * 100)) * 10) / 10;
+          t.y = Math.round(Math.min(93, Math.max(7, (ev.clientY - rect.top) / rect.height * 100)) * 10) / 10;
+          el.style.left = t.x + '%';
+          el.style.top = t.y + '%';
+        };
+        el.onpointerup = () => {
+          el.onpointermove = null; el.onpointerup = null;
+          selTable = id;
+          if (moved) persist();
+          drawFloor();
+        };
+      };
+      // Teclado: flechas para mover la mesa seleccionada
+      el.onkeydown = e => {
+        const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        const t = db.tables.find(x => x.id === id);
+        t.x = Math.min(95, Math.max(5, t.x + d[0])); t.y = Math.min(93, Math.max(7, t.y + d[1]));
+        selTable = id; persist(); drawFloor(); $(`[data-ftable="${id}"]`)?.focus();
+      };
+    });
+    drawFloorSide();
+  }
+
+  function drawFloorSide() {
+    const side = $('#floor-side');
+    side.classList.toggle('hidden', !editingPlan);
+    if (!editingPlan) return;
+    const t = db.tables.find(x => x.id === selTable && x.area === currentArea);
+    const area = db.areas.find(a => a.id === currentArea);
+    if (!t) {
+      const empty = !db.tables.some(x => x.area === area.id);
+      side.innerHTML = `
+        <h3>Ambiente</h3>
+        <div class="field"><label for="area-name">Nombre</label><input id="area-name" maxlength="30" value="${esc(area.name)}" /></div>
+        <button type="button" class="danger btn-sm" id="area-del" ${empty && db.areas.length > 1 ? '' : 'disabled'}>Quitar ambiente</button>
+        <p class="small muted" style="margin-top:10px">Para quitar un ambiente tiene que estar vacío. Tocá una mesa para editarla.</p>`;
+      $('#area-name').oninput = e => { area.name = e.target.value.trim() || area.name; persist(); };
+      $('#area-name').onchange = drawFloor;
+      $('#area-del').onclick = () => {
+        db.areas = db.areas.filter(a => a.id !== area.id);
+        currentArea = db.areas[0].id; persist(); drawFloor();
+      };
+      return;
+    }
+    side.innerHTML = `
+      <h3>${esc(t.name)}</h3>
+      <div class="field"><label for="ft-name">Nombre</label><input id="ft-name" maxlength="40" value="${esc(t.name)}" /></div>
+      <div class="field"><label for="ft-shape">Forma</label>
+        <select id="ft-shape" class="select">${[['round', 'Redonda'], ['square', 'Cuadrada'], ['rect', 'Larga / barra']].map(([v, l]) => `<option value="${v}" ${t.shape === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      <div class="field"><label for="ft-area">Ambiente</label>
+        <select id="ft-area" class="select">${db.areas.map(a => `<option value="${a.id}" ${t.area === a.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="danger btn-sm" id="ft-del" ${t.items.length || db.tables.length <= 1 ? 'disabled' : ''}>Quitar mesa</button>
+        <button type="button" class="secondary btn-sm" id="ft-done">Listo</button>
+      </div>
+      <p class="small muted" style="margin-top:10px">${t.items.length ? 'La mesa está ocupada: no se puede quitar.' : 'Arrastrala o usá las flechas del teclado para moverla.'}</p>`;
+    $('#ft-name').oninput = e => { if (e.target.value.trim()) { t.name = e.target.value.trim(); persist(); } };
+    $('#ft-name').onchange = drawFloor;
+    $('#ft-shape').onchange = e => { t.shape = e.target.value; persist(); drawFloor(); };
+    $('#ft-area').onchange = e => { t.area = Number(e.target.value); selTable = null; persist(); drawFloor(); };
+    $('#ft-done').onclick = () => { selTable = null; drawFloor(); };
+    $('#ft-del').onclick = () => {
+      if (!confirm(`¿Quitar ${t.name}?`)) return;
+      db.tables = db.tables.filter(x => x.id !== t.id);
+      if (activeTarget === 'table-' + t.id) activeTarget = 'mostrador';
+      selTable = null; save();
+    };
+  }
+
+  function freeSpot(areaId) {
+    const used = db.tables.filter(t => t.area === areaId);
+    for (let y = 20; y <= 85; y += 15) for (let x = 12; x <= 88; x += 12) {
+      if (!used.some(t => Math.abs(t.x - x) < 10 && Math.abs(t.y - y) < 12)) return { x, y };
+    }
+    return { x: 50, y: 50 };
+  }
+
   function drawTables() {
     const html = tableCardsHtml();
     $('#dash-tables').innerHTML = html;
@@ -1229,6 +1743,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         loadTarget(targetKey);
       };
     });
+    drawFloor();
   }
 
   // ---------- POS / CAJA ----------
@@ -1346,7 +1861,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     const html = `
       <div class="ticket kitchen">
         <h3>COMANDA · ${esc(place.toUpperCase())}</h3>
-        <div class="tcenter">${dt.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })} · ${esc(db.settings.userName || '')}</div>
+        <div class="tcenter">${dt.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })} · ${esc(currentUser?.name || '')}</div>
         <hr>
         ${pending.map(x => `<div class="kline"><b>${x.pend}×</b> ${esc(x.name)}</div>`).join('')}
         ${orderNote.trim() ? `<hr><div class="kline"><b>Nota:</b> ${esc(orderNote.trim())}</div>` : ''}
@@ -1467,6 +1982,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     tbl.items = cart.map(x => ({ ...x }));
     tbl.note = orderNote.trim();
     if (!tbl.openedAt) tbl.openedAt = new Date().toISOString();
+    tbl.precheckAt = null;
     cartDirty = false;
     save();
     toast(`Guardado en ${tbl.name}`);
@@ -1625,10 +2141,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       });
       $$('[data-disc]').forEach(b => {
         b.onclick = () => {
-          discountPct = Number(b.dataset.disc);
-          const newTotal = Math.max(0, sub - Math.round(sub * (discountPct / 100)));
-          cashGiven = newTotal;
-          renderCheckout();
+          const pct = Number(b.dataset.disc);
+          const apply = () => {
+            discountPct = pct;
+            cashGiven = Math.max(0, sub - Math.round(sub * (discountPct / 100)));
+            renderCheckout();
+          };
+          if (pct === 0) apply();
+          else requirePerm('descuentos', `Aplicar ${pct}% de descuento`, apply);
         };
       });
       $$('[data-pay]').forEach(b => {
@@ -1702,6 +2222,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       payment: payments.length > 1 ? 'Dividido' : (payments[0]?.method || selectedPayment),
       payments: payments.length > 1 ? payments : [],
       customer,
+      user: currentUser?.name || '',
       subtotal: itemsTotal(cart),
       discountPct,
       discountAmount,
@@ -1716,6 +2237,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       tbl.items = [];
       tbl.note = '';
       tbl.openedAt = null;
+      tbl.precheckAt = null;
     }
 
     cart = [];
@@ -1747,6 +2269,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         <div class="tline"><span>Ubicación:</span><span>${esc(saleOrPrecheck.place)}</span></div>
         ${!isPrecheck ? `<div class="tline"><span>Pago:</span><span>${esc(payLabel(saleOrPrecheck))}</span></div>` : ''}
         ${saleOrPrecheck.customer ? `<div class="tline"><span>Cliente:</span><span>${esc(saleOrPrecheck.customer)}</span></div>` : ''}
+        ${saleOrPrecheck.user ? `<div class="tline"><span>Atendió:</span><span>${esc(saleOrPrecheck.user)}</span></div>` : ''}
         ${saleOrPrecheck.note ? `<div class="tline"><span>Nota:</span><span>${esc(saleOrPrecheck.note)}</span></div>` : ''}
         <hr>
         ${items.map(x => `<div class="tline"><span>${x.qty}× ${esc(x.name)}</span><span>${money(x.qty * x.price)}</span></div>`).join('')}
@@ -1825,9 +2348,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       `;
     }).join('') || '<tr><td colspan="7" class="empty">Sin productos para mostrar.</td></tr>';
 
-    $$('[data-restock]').forEach(b => b.onclick = () => requirePin('Ingresar mercadería al stock', () => openStockMove(Number(b.dataset.restock), 'in')));
-    $$('[data-adjust]').forEach(b => b.onclick = () => requirePin('Ajustar stock manualmente', () => openStockMove(Number(b.dataset.adjust), 'adjust')));
-    $$('[data-editprod]').forEach(b => b.onclick = () => requirePin('Editar producto o precio', () => openProductModal(Number(b.dataset.editprod))));
+    $$('[data-restock]').forEach(b => b.onclick = () => requirePerm('stock', 'Ingresar mercadería al stock', () => openStockMove(Number(b.dataset.restock), 'in')));
+    $$('[data-adjust]').forEach(b => b.onclick = () => requirePerm('stock', 'Ajustar stock manualmente', () => openStockMove(Number(b.dataset.adjust), 'adjust')));
+    $$('[data-editprod]').forEach(b => b.onclick = () => requirePerm('productos', 'Editar producto o precio', () => openProductModal(Number(b.dataset.editprod))));
   }
 
   function openStockMove(id, mode) {
@@ -1991,7 +2514,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         : `${d.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit' })} ${d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })}`;
       return `
         <tr class="${s.annulled ? 'annulled' : ''}">
-          <td class="num-tab">${timeTxt}</td>
+          <td class="num-tab">${timeTxt}${s.user ? `<div class="prodmeta">${esc(s.user)}</div>` : ''}</td>
           <td>
             ${s.items.map(x => `${x.qty}× ${esc(x.name)}`).join(', ')}
             ${s.note ? `<div class="prodmeta">Nota: ${esc(s.note)}</div>` : ''}
@@ -2016,7 +2539,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       };
     });
     $$('[data-annulsale]').forEach(b => {
-      b.onclick = () => requirePin('Anular una venta', () => openAnnulModal(Number(b.dataset.annulsale)));
+      b.onclick = () => requirePerm('anular', 'Anular una venta', () => openAnnulModal(Number(b.dataset.annulsale)));
     });
 
     const openedDate = new Date(db.cashbox.openedAt);
@@ -2131,7 +2654,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       </div>
     `);
     $('#cancel-modal').onclick = hideModal;
-    if ($('#reveal-cash')) $('#reveal-cash').onclick = () => requirePin('Ver el efectivo esperado', () => openCashboxModal(true));
+    if ($('#reveal-cash')) $('#reveal-cash').onclick = () => requirePerm('ver_esperado', 'Ver el efectivo esperado', () => openCashboxModal(true));
     $('#counted-cash').oninput = e => {
       if (blind) return;
       const v = e.target.value;
@@ -2143,7 +2666,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     };
     $('#update-opening').onclick = () => {
       const val = Math.max(0, Math.round(Number($('#new-opening').value) || 0));
-      requirePin('Cambiar la caja inicial', () => {
+      requirePerm('caja_inicial', 'Cambiar la caja inicial', () => {
         hideModal();
         db.cashbox.openingAmount = val;
         save();
@@ -2156,7 +2679,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       const counted = countedRaw === '' ? null : Math.round(Number(countedRaw) || 0);
       if (counted === null && blind) { toast('Anotá el efectivo contado para cerrar el turno.'); $('#counted-cash').focus(); return; }
       if (counted === null && !confirm('No anotaste el efectivo contado. ¿Cerrar el turno igual?')) return;
-      requirePin('Cerrar turno e iniciar uno nuevo', () => {
+      requirePerm('cerrar_turno', 'Cerrar turno e iniciar uno nuevo', () => {
         if (!confirm('¿Cerrar el turno actual e iniciar uno nuevo?')) return;
         hideModal();
         db.shiftLog = db.shiftLog || [];
@@ -2214,7 +2737,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         at: new Date().toISOString(),
         type: $('#mov-type').value,
         amount,
-        reason
+        reason,
+        user: currentUser?.name || ''
       });
       hideModal();
       save();
@@ -2223,13 +2747,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   }
 
   function exportSalesCSV() {
-    const rows = [['ID', 'Fecha', 'Hora', 'Ubicacion', 'Medio de pago', 'Cliente', 'Subtotal', 'Descuento', 'Total', 'Estado', 'Detalle', 'Nota']];
+    const rows = [['ID', 'Fecha', 'Hora', 'Usuario', 'Ubicacion', 'Medio de pago', 'Cliente', 'Subtotal', 'Descuento', 'Total', 'Estado', 'Detalle', 'Nota']];
     for (const s of db.sales) {
       const d = new Date(s.at);
       rows.push([
         s.id || '',
         d.toLocaleDateString('es-AR'),
         d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }),
+        s.user || '',
         s.place,
         payLabel(s),
         s.customer || '',
@@ -2259,7 +2784,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   // ---------- CONFIGURACIÓN DE MESAS ----------
   function addNewTable() {
     const id = db.nextTableId++;
-    db.tables.push({ id, name: `Mesa ${String(id).padStart(2, '0')}`, items: [], note: '', openedAt: null });
+    const area = currentArea || db.areas[0].id;
+    const pos = freeSpot(area);
+    db.tables.push({ id, name: `Mesa ${String(id).padStart(2, '0')}`, items: [], note: '', openedAt: null, precheckAt: null, area, x: pos.x, y: pos.y, shape: 'square' });
+    if (tableView === 'plan') { editingPlan = true; selTable = id; }
     save();
     toast('Mesa agregada al salón');
   }
@@ -2310,20 +2838,16 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       <p class="msub">Personalizá el local o descargá una copia de seguridad de los datos.</p>
       <div class="field"><label>Nombre del local</label><input id="set-name" value="${esc(db.settings.shopName)}" /></div>
       <div class="field-row">
-        <div class="field"><label>Subtítulo</label><input id="set-sub" value="${esc(db.settings.shopSub)}" /></div>
-        <div class="field"><label>Responsable de turno</label><input id="set-user" value="${esc(db.settings.userName)}" /></div>
-      </div>
-      <div class="field">
-        <label>PIN de encargado (4 a 8 números)</label>
-        <input id="set-pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="${db.settings.pinHash ? 'Dejar vacío para mantener el actual' : 'Definí un PIN'}" />
+        <div class="field"><label for="set-sub">Subtítulo</label><input id="set-sub" value="${esc(db.settings.shopSub)}" /></div>
+        <div class="field"><label for="set-lock">Bloqueo por inactividad</label>
+          <select id="set-lock" class="select">${[[0, 'Nunca'], [5, '5 minutos'], [15, '15 minutos'], [30, '30 minutos'], [60, '1 hora']].map(([v, t]) => `<option value="${v}" ${db.settings.autoLockMin === v ? 'selected' : ''}>${t}</option>`).join('')}</select>
+        </div>
       </div>
       <label class="mod-opt" style="grid-template-columns:auto 1fr">
         <input type="checkbox" id="set-blind" ${db.settings.blindClose ? 'checked' : ''} />
         <span><b>Cierre de caja ciego</b><br><small class="muted">Quien cierra cuenta el efectivo sin ver cuánto debería haber.</small></span>
       </label>
-      ${db.settings.pinHash
-        ? `<button type="button" class="ghost btn-sm" id="remove-pin">Quitar PIN</button>`
-        : `<div class="pin-warning">Sin PIN, cualquiera puede anular ventas, cambiar precios, ajustar stock o cerrar la caja. Recomendado: definí uno.</div>`}
+      <button type="button" class="ghost btn-sm" id="open-users-from-settings">Usuarios y permisos…</button>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
         <button type="button" class="secondary btn-sm" id="backup-export">Exportar respaldo (.json)</button>
         <label class="secondary btn-sm" style="cursor:pointer">Importar respaldo<input type="file" id="backup-import" accept=".json,application/json" hidden /></label>
@@ -2335,21 +2859,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       </div>
     `);
     $('#cancel-modal').onclick = hideModal;
-    if ($('#remove-pin')) $('#remove-pin').onclick = () => {
-      if (!confirm('¿Quitar el PIN? Las acciones sensibles quedarán sin protección.')) return;
-      db.settings.pinHash = '';
-      hideModal();
-      save();
-      toast('PIN eliminado');
-    };
+    $('#open-users-from-settings').onclick = openUsersModal;
     $('#save-settings').onclick = async () => {
-      const pin = $('#set-pin').value.trim();
-      if (pin && !/^\d{4,8}$/.test(pin)) { toast('El PIN debe tener entre 4 y 8 números.'); return; }
-      if (pin) db.settings.pinHash = await hashPin(pin);
       db.settings.blindClose = $('#set-blind').checked;
+      db.settings.autoLockMin = Number($('#set-lock').value) || 0;
       db.settings.shopName = $('#set-name').value.trim() || 'ronda.';
       db.settings.shopSub = $('#set-sub').value.trim() || 'caja & café';
-      db.settings.userName = $('#set-user').value.trim() || 'Encargado';
       applyBrand();
       hideModal();
       save();
@@ -2374,6 +2889,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
           if (!parsed || !Array.isArray(parsed.products)) throw new Error('formato');
           if (!confirm('Importar este respaldo reemplaza TODOS los datos actuales. ¿Continuar?')) return;
           db = normalizeDB(parsed);
+          setTimeout(() => { if (!db.users.find(u => u.id === currentUser?.id)) logout(); }, 0);
           activeTarget = 'mostrador';
           cart = [];
           cartDirty = false;
@@ -2390,6 +2906,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     $('#reset-demo').onclick = () => {
       if (!confirm('¿Restablecer todos los datos de la demo a su estado inicial?')) return;
       db = normalizeDB(blank());
+      setTimeout(logout, 0);
       activeTarget = 'mostrador';
       cart = [];
       cartDirty = false;
@@ -2470,7 +2987,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   $('#nav-settings').onclick = () => {
     $('.rail').classList.remove('menu-open');
     $('#menu-toggle').setAttribute('aria-expanded', 'false');
-    requirePin('Abrir respaldo y ajustes', openSettingsModal);
+    requirePerm('ajustes', 'Abrir respaldo y ajustes', openSettingsModal);
   };
   $$('[data-goto]').forEach(b => b.onclick = () => setPage(b.dataset.goto));
 
@@ -2513,10 +3030,19 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   };
   $('#save-order').onclick = saveTableOrder;
   $('#kitchen-btn').onclick = sendKitchen;
-  $('#checkout').onclick = openCheckoutModal;
+  $('#checkout').onclick = () => requirePerm('cobrar', 'Cobrar', openCheckoutModal);
   $('#move-table-btn').onclick = openMoveTableModal;
   $('#precheck-btn').onclick = () => {
     if (!cart.length) return;
+    const ptbl = getTableByTarget(activeTarget);
+    if (ptbl) {
+      ptbl.items = cart.map(x => ({ ...x }));
+      ptbl.note = orderNote.trim();
+      if (!ptbl.openedAt) ptbl.openedAt = new Date().toISOString();
+      ptbl.precheckAt = new Date().toISOString();
+      cartDirty = false;
+      persist();
+    }
     openTicketModal({
       place: targetLabel(activeTarget),
       items: cart,
@@ -2525,20 +3051,29 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     }, true);
   };
 
-  $('#add-table').onclick = addNewTable;
-  $('#config-tables').onclick = openEditTablesModal;
+  $('#add-table').onclick = () => requirePerm('plano', 'Agregar una mesa', addNewTable);
+  $('#view-plan').onclick = () => { tableView = 'plan'; try { localStorage.setItem('ronda-vista-mesas', 'plan'); } catch {} drawFloor(); };
+  $('#view-list').onclick = () => { tableView = 'list'; editingPlan = false; try { localStorage.setItem('ronda-vista-mesas', 'list'); } catch {} drawFloor(); };
+  $('#edit-plan').onclick = () => {
+    if (editingPlan) { editingPlan = false; selTable = null; drawFloor(); return; }
+    requirePerm('plano', 'Editar el plano del salón', () => { editingPlan = true; drawFloor(); });
+  };
+  $('#nav-users').onclick = () => { $('.rail').classList.remove('menu-open'); requirePerm('usuarios', 'Usuarios y permisos', openUsersModal); };
+  $('#nav-logout').onclick = logout;
+  $('#user-pill').onclick = logout;
+  $('#config-tables').onclick = () => requirePerm('plano', 'Renombrar o quitar mesas', openEditTablesModal);
 
   $('#stock-search').oninput = drawStock;
   $('#stock-cat-filter').onchange = drawStock;
   $('#stock-filter').onchange = drawStock;
-  $('#add-product').onclick = () => openProductModal(null);
+  $('#add-product').onclick = () => requirePerm('productos', 'Crear un producto', () => openProductModal(null));
 
   $('#sales-filter').onchange = drawSales;
   $('#open-cashbox').onclick = () => openCashboxModal();
   $('#dash-cashbox-btn').onclick = () => openCashboxModal();
-  $('#add-cash-mov').onclick = () => requirePin('Registrar ingreso o retiro de efectivo', openCashMovementModal);
+  $('#add-cash-mov').onclick = () => requirePerm('caja_mov', 'Registrar ingreso o retiro de efectivo', openCashMovementModal);
   $('#export-csv').onclick = exportSalesCSV;
-  $('#open-settings').onclick = () => requirePin('Abrir respaldo y ajustes', openSettingsModal);
+  $('#open-settings').onclick = () => requirePerm('ajustes', 'Abrir respaldo y ajustes', openSettingsModal);
 
   $('#modalbg').onclick = e => { if (e.target === $('#modalbg')) hideModal(); };
   document.addEventListener('keydown', e => {
@@ -2567,6 +3102,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     try {
       db = normalizeDB(JSON.parse(e.newValue));
       applyBrand();
+      if (currentUser) {
+        currentUser = db.users.find(u => u.id === currentUser.id) || null;
+        if (!currentUser) { showLogin(); return; }
+      }
       renderAll();
       toast('Datos actualizados desde otra pestaña');
     } catch {}
@@ -2576,6 +3115,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   updateHeaderClock();
   setInterval(updateHeaderClock, 30000);
   setPage('caja');
+  (() => {
+    let sid = null;
+    try { sid = Number(sessionStorage.getItem(SESSION_KEY)); } catch {}
+    const u = db.users.find(x => x.id === sid);
+    if (u) { currentUser = u; applyRole(); } else showLogin();
+  })();
 })();
 </script>
 </body>

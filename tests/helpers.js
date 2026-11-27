@@ -2,14 +2,23 @@
 const { expect } = require('@playwright/test');
 
 const DB_KEY = 'ronda-demo-v2';
+const ENCARGADO = { nombre: 'Lucía', pin: '1234' };
 
-async function abrirApp(page) {
+// Abre la app; en la primera vez crea el usuario encargado y entra
+async function abrirApp(page, { configurar = true } = {}) {
   const errores = [];
   page.on('pageerror', e => errores.push(String(e)));
   page.on('console', m => { if (m.type() === 'error') errores.push(m.text()); });
   page.on('dialog', d => d.accept()); // acepta los confirm() de la app
   await page.goto('/');
-  await expect(page.locator('#products [data-product]').first()).toBeVisible();
+  await expect(page.locator('#login-screen')).toBeVisible();
+  if (configurar) {
+    await page.fill('#setup-name', ENCARGADO.nombre);
+    await page.fill('#setup-pin', ENCARGADO.pin);
+    await page.fill('#setup-pin2', ENCARGADO.pin);
+    await page.click('#setup-ok');
+    await expect(page.locator('#login-screen')).toBeHidden();
+  }
   return errores;
 }
 
@@ -22,6 +31,29 @@ async function irA(page, seccion) {
 
 async function abrirAjustes(page) {
   await page.evaluate(() => document.querySelector('#nav-settings').click());
+}
+
+async function abrirUsuarios(page) {
+  await page.evaluate(() => document.querySelector('#nav-users').click());
+}
+
+async function crearUsuario(page, nombre, rol, pin) {
+  await abrirUsuarios(page);
+  await page.click('#user-add');
+  await page.fill('#u-name', nombre);
+  await page.selectOption('#u-role', rol);
+  await page.fill('#u-pin', pin);
+  await page.click('#u-save');
+  await expect(page.locator('#user-add')).toBeVisible();
+  await page.click('#cancel-modal');
+}
+
+async function entrarComo(page, nombre, pin) {
+  if (await page.locator('#login-screen').isHidden()) await page.click('#user-pill');
+  await page.locator('.user-tile', { hasText: nombre }).click();
+  await page.fill('#login-pin', pin);
+  await page.press('#login-pin', 'Enter');
+  await expect(page.locator('#login-screen')).toBeHidden();
 }
 
 // En celular el pedido está plegado: lo despliega si hace falta
@@ -65,13 +97,6 @@ async function cobrar(page, { medio, cliente, abona } = {}) {
   await page.click('#confirm-checkout');
 }
 
-async function definirPin(page, pin) {
-  await abrirAjustes(page);
-  await page.fill('#set-pin', pin);
-  await page.click('#save-settings');
-  await expect(page.locator('#modalbg')).not.toHaveClass(/on/);
-}
-
 async function ingresarPin(page, pin) {
   await expect(page.locator('#pin-input')).toBeVisible();
   await page.fill('#pin-input', pin);
@@ -81,6 +106,6 @@ async function ingresarPin(page, pin) {
 const toast = page => page.locator('#toast');
 
 module.exports = {
-  DB_KEY, abrirApp, leerDB, irA, abrirAjustes, desplegarPedido, plegarPedido,
-  elegirMostrador, agregarProducto, cobrar, definirPin, ingresarPin, toast,
+  DB_KEY, ENCARGADO, abrirApp, leerDB, irA, abrirAjustes, abrirUsuarios, crearUsuario, entrarComo,
+  desplegarPedido, plegarPedido, elegirMostrador, agregarProducto, cobrar, ingresarPin, toast,
 };
