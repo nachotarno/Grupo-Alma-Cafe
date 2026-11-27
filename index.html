@@ -696,6 +696,65 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     /* Accesibilidad: foco visible y movimiento reducido */
     :focus-visible{outline:3px solid #b8641f!important;outline-offset:2px}
     @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+    /* ===================== Carta: teclas de caja ===================== */
+    #products{display:block!important;grid-template-rows:none!important}
+    .pblock{margin:0 0 18px}
+    .pblock-head{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;padding-left:2px}
+    .pblock-head h3{margin:0;font:700 16px/1.2 var(--font-display);letter-spacing:-.01em;color:#281b12}
+    .pblock-head small{color:#8a7a6a;font-size:12px}
+    .pblock-head .pdot{width:10px;height:10px;border-radius:50%;background:var(--c);align-self:center}
+    .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+    .ptile{--c:#6f4e37;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:6px;text-align:left;cursor:pointer;
+      min-height:84px;padding:11px 12px;border:0;border-radius:12px;color:#241811;
+      background:#fbf1e3;background:color-mix(in srgb,var(--c) 15%,#fffaf3);
+      box-shadow:inset 4px 0 0 var(--c);transition:transform .08s,box-shadow .12s}
+    .ptile:hover{background:color-mix(in srgb,var(--c) 22%,#fffaf3)}
+    .ptile:active{transform:scale(.97)}
+    .ptile .tname{font-weight:650;font-size:15px;line-height:1.2;padding-right:22px}
+    .ptile .tfoot{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+    .ptile .tprice{font:700 15px/1 var(--font-display);font-variant-numeric:tabular-nums}
+    .ptile .tstock{font-size:11.5px;font-weight:700;color:#a8560f}
+    .ptile.out{opacity:.5;box-shadow:inset 4px 0 0 #b9aea2}
+    .ptile.out .tstock{color:#7a6d62}
+    .ptile.in-cart{box-shadow:inset 4px 0 0 var(--c),0 0 0 2px var(--c)}
+    .ptile .tbadge{position:absolute;top:8px;right:8px;min-width:22px;height:22px;border-radius:999px;background:var(--c);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 6px}
+    .pblock.ptop .pblock-head h3{color:#174c2d}
+    .pblock.ptop .pgrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+    .pblock.ptop .ptile{min-height:70px}
+    /* Lista compacta */
+    .carta-list .pgrid{grid-template-columns:1fr;gap:0;background:#fffaf3;border-radius:12px;overflow:hidden;border:1px solid #efe2cf}
+    .carta-list .ptile{flex-direction:row;align-items:center;min-height:48px;border-radius:0;background:#fffaf3;box-shadow:inset 4px 0 0 var(--c);border-bottom:1px solid #f1e6d6;padding:8px 12px}
+    .carta-list .ptile .tname{flex:1;padding-right:0}
+    .carta-list .ptile .tfoot{gap:12px}
+    .carta-list .ptile .tbadge{position:static}
+    .carta-list .pblock.ptop{display:none}
+    /* Selector de vista */
+    .view-toggle{display:flex;border:1px solid #e5d2b7;border-radius:10px;overflow:hidden;flex-shrink:0}
+    .view-toggle button{border:0;background:#fffaf3;padding:0 14px;min-height:44px;font-weight:650;cursor:pointer;color:#5a4636}
+    .view-toggle button.active{background:#482315;color:#fff}
+    /* Categorías compactas */
+    body.ly .categories{gap:6px!important;margin-bottom:14px!important}
+    body.ly .cat{min-height:42px!important;padding:6px 12px!important;font-size:14px!important;border-radius:999px!important}
+    body.ly .cat .line-icon{width:20px!important;height:20px!important}
+    body.ly .cat small{opacity:.7;font-weight:600;margin-left:2px}
+    @media(min-width:1151px){
+      body.ly .poslayout>.panel:first-child{display:grid!important;grid-template-columns:168px minmax(0,1fr);grid-template-areas:"tool tool" "cats prods";column-gap:16px;align-items:start}
+      body.ly .poslayout>.panel:first-child .toolbar{grid-area:tool}
+      body.ly #categories{grid-area:cats;flex-direction:column!important;flex-wrap:nowrap!important;position:sticky;top:80px;margin:0!important}
+      body.ly #categories .cat{width:100%;justify-content:flex-start!important;border-radius:10px!important}
+      body.ly #products{grid-area:prods}
+    }
+    @media(max-width:1150px){
+      body.ly .categories{flex-wrap:nowrap!important;overflow-x:auto!important;padding-bottom:4px!important;scrollbar-width:none}
+      body.ly .cat{flex-shrink:0}
+    }
+    @media(max-width:760px){
+      .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .pblock.ptop .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .ptile{min-height:76px;padding:10px}
+      .ptile .tname{font-size:14px}
+      .view-toggle button{padding:0 10px}
+    }
   </style>
 </head>
 <body class="ly">
@@ -829,6 +888,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
               <button class="clear-x hidden" id="clear-search" title="Limpiar búsqueda">
                 <svg class="ico-svg" style="width:14px;height:14px" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
+            </div>
+            <div class="view-toggle" role="group" aria-label="Vista de la carta">
+              <button type="button" id="vt-keys">Teclas</button>
+              <button type="button" id="vt-list">Lista</button>
             </div>
           </div>
           <div class="categories" id="categories"></div>
@@ -2027,7 +2090,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
     const cats = ['Todos', ...new Set(db.products.map(p => p.category))];
     if (!cats.includes(category)) category = 'Todos';
-    $('#categories').innerHTML = cats.map(c => `<button class="cat ${c === category ? 'active' : ''}" data-cat="${esc(c)}">${c === 'Todos' ? '' : categoryIcon(c)}<span>${c === 'Café' ? 'Cafetería' : esc(c)}</span></button>`).join('');
+    $('#categories').innerHTML = cats.map(c => `<button class="cat ${c === category ? 'active' : ''}" data-cat="${esc(c)}">${c === 'Todos' ? '' : categoryIcon(c)}<span>${esc(catLabel(c))}</span></button>`).join('');
     $$('[data-cat]').forEach(b => {
       b.onclick = () => { category = b.dataset.cat; drawPOS(); };
     });
@@ -2036,23 +2099,74 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     $('#clear-search').classList.toggle('hidden', !q);
     const ps = db.products.filter(p => (category === 'Todos' || p.category === category) && p.name.toLowerCase().includes(q));
 
-    $('#products').style.gridTemplateRows = `repeat(${Math.max(1, Math.ceil(ps.length / 3))}, minmax(58px, auto))`;
-    $('#products').innerHTML = ps.map(p => {
+    $('#vt-keys').classList.toggle('active', cartaView === 'keys');
+    $('#vt-list').classList.toggle('active', cartaView === 'list');
+    const box = $('#products');
+    box.classList.toggle('carta-list', cartaView === 'list');
+    const tile = (p, attr = 'data-product') => {
       const inCart = cart.filter(x => x.id === p.id).reduce((a, x) => a + x.qty, 0);
-      const stockCls = p.stock <= 0 ? 'out' : (p.stock <= p.min ? 'low' : '');
-      const stockTxt = p.stock <= 0 ? 'Sin stock' : `Stock ${p.stock}`;
+      const out = p.stock <= 0;
+      const low = !out && p.stock <= p.min;
+      const stockTxt = out ? 'Sin stock' : (low ? `Quedan ${p.stock}` : '');
       return `
-        <button class="product ${inCart ? 'in-cart' : ''}" data-product="${p.id}" aria-label="Agregar ${esc(p.name)}, ${money(p.price)}, ${stockTxt}">
-          ${productIcon(p)}
-          <span class="pname">${esc(p.name)}<small class="pstock ${stockCls}">${stockTxt}</small></span>
-          <span class="pfoot"><b>${money(p.price)}</b>${inCart ? `<span class="inbag">${inCart}</span>` : ''}</span>
+        <button type="button" class="ptile ${out ? 'out' : ''} ${inCart ? 'in-cart' : ''}" ${attr}="${p.id}" style="--c:${esc(colorForProduct(p))}"
+          aria-label="Agregar ${esc(p.name)}, ${money(p.price)}${stockTxt ? ', ' + stockTxt : ''}">
+          <span class="tname">${esc(p.name)}</span>
+          <span class="tfoot"><span class="tprice">${money(p.price)}</span>${stockTxt ? `<span class="tstock pstock ${out ? 'out' : 'low'}">${stockTxt}</span>` : ''}</span>
+          ${inCart ? `<span class="tbadge inbag">${inCart}</span>` : ''}
         </button>`;
-    }).join('');
+    };
+    const block = (title, list, cls = '', color = '', attr) => list.length ? `
+      <section class="pblock ${cls}">
+        <div class="pblock-head">${color ? `<span class="pdot" style="--c:${esc(color)}"></span>` : ''}<h3>${esc(title)}</h3><small>${list.length}</small></div>
+        <div class="pgrid">${list.map(p => tile(p, attr)).join('')}</div>
+      </section>` : '';
+    let html = '';
+    if (category === 'Todos' && !q) {
+      const top = topProducts();
+      if (top.length >= 3) html += block(topLabel(), top, 'ptop', '', 'data-top-product');
+      for (const c of cats.slice(1)) {
+        const list = ps.filter(p => p.category === c);
+        html += block(catLabel(c), list, '', list[0] ? colorForProduct(list[0]) : '');
+      }
+    } else {
+      html = block(q ? `Resultados para "${$('#search').value.trim()}"` : catLabel(category), ps, '', ps[0] && !q ? colorForProduct(ps[0]) : '');
+    }
+    box.innerHTML = html || '<div class="empty">No hay productos que coincidan con la búsqueda.</div>';
     $$('[data-product]').forEach(b => {
       b.onclick = () => onProductTap(Number(b.dataset.product));
     });
+    $$('[data-top-product]').forEach(b => {
+      b.onclick = () => onProductTap(Number(b.dataset.topProduct));
+    });
     drawCart();
   }
+
+  const catLabel = c => c === 'Café' ? 'Cafetería' : c;
+  let cartaView = (() => { try { return localStorage.getItem('ronda-vista-carta') || 'keys'; } catch { return 'keys'; } })();
+  const franja = h => h < 12 ? 'manana' : h < 16 ? 'mediodia' : h < 20 ? 'tarde' : 'noche';
+  const FRANJA_TXT = { manana: 'a la mañana', mediodia: 'al mediodía', tarde: 'a la tarde', noche: 'a la noche' };
+  let topCache = { key: '', list: [], byBand: true };
+  // Productos más pedidos en esta franja horaria (últimos 30 días); si hay pocos datos, del día completo
+  function topProducts() {
+    const now = new Date();
+    const band = franja(now.getHours());
+    const key = `${band}|${db.sales.length}|${db.products.length}`;
+    if (topCache.key === key) return topCache.list;
+    const since = Date.now() - 30 * 864e5;
+    const recent = db.sales.filter(x => !x.annulled && new Date(x.at).getTime() >= since);
+    const rank = sales => {
+      const m = new Map();
+      sales.forEach(x => x.items.forEach(it => m.set(it.id, (m.get(it.id) || 0) + it.qty)));
+      return [...m.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => db.products.find(p => p.id === id)).filter(Boolean).slice(0, 8);
+    };
+    let list = rank(recent.filter(x => franja(new Date(x.at).getHours()) === band));
+    let byBand = true;
+    if (list.length < 4) { list = rank(recent); byBand = false; }
+    topCache = { key, list, byBand };
+    return list;
+  }
+  const topLabel = () => topCache.byBand ? `Lo más pedido ${FRANJA_TXT[franja(new Date().getHours())]}` : 'Lo más pedido';
 
   function onProductTap(id) {
     const p = db.products.find(x => x.id === id);
@@ -3717,6 +3831,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   };
   syncOrderModes();
   $('#search').oninput = drawPOS;
+  const setCartaView = v => { cartaView = v; try { localStorage.setItem('ronda-vista-carta', v); } catch {} drawPOS(); };
+  $('#vt-keys').onclick = () => setCartaView('keys');
+  $('#vt-list').onclick = () => setCartaView('list');
   $('#clear-search').onclick = () => { $('#search').value = ''; drawPOS(); $('#search').focus(); };
   $('#order-note').oninput = e => { orderNote = e.target.value; cartDirty = true; };
 
