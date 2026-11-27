@@ -17,7 +17,7 @@ La primera vez que abrís la app te pide crear el usuario encargado (nombre y PI
 - Encargado: puede todo (precios, stock, anulaciones, caja, ajustes, usuarios, plano).
 - Cajero/a: carga pedidos, cobra, cierra el turno y ve ventas y stock. Para descuentos, anulaciones, retiros o cambios de precio/stock pide el PIN de un encargado.
 - Mozo/a: carga pedidos en mesas, manda comandas e imprime la pre-cuenta. Para cobrar pide autorización.
-Usuarios y permisos: Menú > Usuarios y permisos. Para cambiar de usuario tocá tu nombre arriba o Menú > Cambiar de usuario. La sesión se cierra sola tras el tiempo de inactividad elegido en Respaldo y ajustes (15 minutos por defecto).
+Navegación: el menú está a la izquierda (en celular, con el botón Menú). Con « se achica para dejar más lugar. Arriba a la derecha, tu nombre abre el menú de usuario: cambiar tu PIN, usuarios y permisos, ajustes, arqueo, cambiar de usuario y cerrar sesión. "Turno abierto" abre el arqueo de caja. La sesión se cierra sola tras el tiempo de inactividad elegido en Respaldo y ajustes (15 minutos por defecto).
 Tres PIN incorrectos seguidos bloquean el ingreso 30 segundos.
 
 PLANO DEL SALÓN

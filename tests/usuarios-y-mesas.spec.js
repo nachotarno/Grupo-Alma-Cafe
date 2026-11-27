@@ -25,8 +25,7 @@ test.describe('ingreso y roles', () => {
   test('al recargar sigue la sesión; al cambiar de usuario pide PIN', async ({ page }) => {
     await page.reload();
     await expect(page.locator('#login-screen')).toBeHidden();
-    await page.click('#user-pill');
-    await expect(page.locator('#login-screen')).toBeVisible();
+    await h.cambiarUsuario(page);
     await page.locator('.user-tile', { hasText: 'Lucía' }).click();
     await page.fill('#login-pin', '0000');
     await page.press('#login-pin', 'Enter');
@@ -35,7 +34,7 @@ test.describe('ingreso y roles', () => {
   });
 
   test('el teclado numérico permite ingresar', async ({ page }) => {
-    await page.click('#user-pill');
+    await h.cambiarUsuario(page);
     await page.locator('.user-tile', { hasText: 'Lucía' }).click();
     for (const n of '1234') await page.click(`[data-pk="${n}"]`);
     await page.click('[data-pk="ok"]');
@@ -145,5 +144,38 @@ test.describe('plano del salón', () => {
     await h.entrarComo(page, 'Juan', '7777');
     await page.click('#edit-plan');
     await expect(page.locator('#modal')).toContainText('Autorización requerida');
+  });
+});
+
+test.describe('menú lateral y menú de usuario', () => {
+  test.beforeEach(async ({ page }) => { await h.abrirApp(page); });
+
+  test('el menú de usuario permite cambiar el propio PIN', async ({ page }) => {
+    await page.click('#user-pill');
+    await expect(page.locator('#user-menu')).toBeVisible();
+    await page.click('#um-pin');
+    await page.fill('#my-old', '1234');
+    await page.fill('#my-new', '4321');
+    await page.fill('#my-new2', '4321');
+    await page.click('#my-save');
+    await expect(h.toast(page)).toContainText('PIN actualizado');
+    await h.entrarComo(page, 'Lucía', '4321');
+  });
+
+  test('el menú de un mozo no muestra opciones de encargado', async ({ page }) => {
+    await h.crearUsuario(page, 'Juan', 'mozo', '7777');
+    await h.entrarComo(page, 'Juan', '7777');
+    await page.click('#user-pill');
+    await expect(page.locator('#um-users')).toHaveCount(0);
+    await expect(page.locator('#um-settings')).toHaveCount(0);
+    await expect(page.locator('#um-switch')).toBeVisible();
+  });
+
+  test('el menú lateral se achica y lo recuerda (computadora)', async ({ page }) => {
+    test.skip(page.viewportSize().width <= 1150, 'Solo en pantallas grandes');
+    await page.click('#side-collapse');
+    await expect(page.locator('body')).toHaveClass(/side-collapsed/);
+    await page.reload();
+    await expect(page.locator('body')).toHaveClass(/side-collapsed/);
   });
 });

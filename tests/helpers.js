@@ -48,8 +48,14 @@ async function crearUsuario(page, nombre, rol, pin) {
   await page.click('#cancel-modal');
 }
 
+async function cambiarUsuario(page) {
+  await page.click('#user-pill');
+  await page.click('#um-switch');
+  await expect(page.locator('#login-screen')).toBeVisible();
+}
+
 async function entrarComo(page, nombre, pin) {
-  if (await page.locator('#login-screen').isHidden()) await page.click('#user-pill');
+  if (await page.locator('#login-screen').isHidden()) await cambiarUsuario(page);
   await page.locator('.user-tile', { hasText: nombre }).click();
   await page.fill('#login-pin', pin);
   await page.press('#login-pin', 'Enter');
@@ -106,6 +112,6 @@ async function ingresarPin(page, pin) {
 const toast = page => page.locator('#toast');
 
 module.exports = {
-  DB_KEY, ENCARGADO, abrirApp, leerDB, irA, abrirAjustes, abrirUsuarios, crearUsuario, entrarComo,
+  DB_KEY, ENCARGADO, abrirApp, leerDB, irA, abrirAjustes, abrirUsuarios, crearUsuario, entrarComo, cambiarUsuario,
   desplegarPedido, plegarPedido, elegirMostrador, agregarProducto, cobrar, ingresarPin, toast,
 };

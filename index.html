@@ -574,9 +574,77 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       .cart:not(.collapsed){max-height:86vh!important;overflow:auto}
       .cart:not(.collapsed) .cartrows{max-height:36vh!important}
     }
+    /* ===================== Menú lateral y barra superior ===================== */
+    body.ly{--side:232px}
+    body.ly.side-collapsed{--side:76px}
+    .user-menu-wrap{position:relative}
+    .user-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:70;min-width:240px;background:#fffaf1;border:1px solid #e5d2b7;border-radius:12px;box-shadow:0 14px 34px #32170f33;padding:6px;color:#281b12}
+    .user-menu .um-head{display:flex;gap:10px;align-items:center;padding:10px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+    .user-menu .um-head .user-av{width:38px;height:38px;font-size:15px}
+    .user-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;padding:10px 10px;border-radius:8px;font-size:14px;color:#281b12;cursor:pointer;min-height:42px}
+    .user-menu button:hover,.user-menu button:focus-visible{background:#f4e6d2}
+    .user-menu .um-sep{height:1px;background:var(--line);margin:4px 0}
+    .user-menu .um-danger{color:#b23b32}
+    .top-shop{font-weight:650}
+    .side-collapse{display:none}
+    .shift-open{cursor:pointer}
+    @media(min-width:761px){
+      body.ly .shell{display:block!important}
+      body.ly .rail{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:var(--side)!important;height:auto!important;min-height:0!important;
+        flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:10px!important;padding:16px 12px 12px!important;overflow-y:auto!important;overflow-x:hidden!important;z-index:30!important;transition:width .15s}
+      body.ly .brand{border-right:0!important;padding:4px 6px 12px!important;border-bottom:1px solid #ffffff26!important;margin:0!important;min-height:58px;align-items:center}
+      body.ly .brand-word{font-size:34px!important;max-width:200px!important}
+      body.ly .menu-toggle{display:none!important}
+      body.ly .nav{display:flex!important;flex-direction:column!important;position:static!important;width:auto!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;gap:2px!important;left:auto!important;top:auto!important}
+      body.ly .nav button{min-height:44px;font-size:14px;justify-content:flex-start;white-space:nowrap}
+      body.ly .nav button span{display:inline!important}
+      body.ly .nav button.active{background:#ffffff24!important;box-shadow:inset 3px 0 0 #f0c890}
+      body.ly .side-collapse{display:flex;align-items:center;justify-content:center;margin-top:auto;border:1px solid #ffffff33;background:transparent;color:#f2e5d4;border-radius:8px;min-height:38px;cursor:pointer;font-size:16px}
+      body.ly .side-collapse:hover{background:#ffffff18}
+      body.ly .content{margin-left:var(--side)!important;padding:0 18px 30px!important;width:auto!important;max-width:none!important;transition:margin-left .15s}
+      body.ly .top{position:sticky!important;top:0!important;left:auto!important;right:auto!important;height:64px!important;z-index:25!important;margin:0 -18px 16px!important;padding:0 18px!important;
+        background:#fffaf1!important;border-bottom:1px solid #e5d2b7!important;color:#281b12!important;display:flex!important;align-items:center!important}
+      body.ly .top h1{color:#281b12!important;font-size:24px!important}
+      body.ly .top-right{gap:8px!important}
+      body.ly .meta-pill{color:#3b2a1e!important;font-size:13px!important;padding:7px 10px!important}
+      body.ly .shift-open,body.ly .meta-pill.shift-open{color:#fff!important}
+      body.ly .cashier,body.ly .meta-pill#clock,body.ly .top-shop{border-left:1px solid #e0cdb2!important}
+      body.ly .meta-pill.cashier{border:1px solid #e0cdb2!important;border-radius:999px!important;background:#fff!important;padding:4px 10px 4px 4px!important}
+      body.ly .meta-pill.cashier .user-av{width:30px;height:30px;font-size:12px}
+      body.ly .cart{top:72px!important;height:calc(100vh - 80px)!important;max-height:calc(100vh - 80px)!important}
+      body.ly.side-collapsed .brand-word,body.ly.side-collapsed .nav button span{display:none!important}
+      body.ly.side-collapsed .nav button{justify-content:center}
+      body.ly.side-collapsed .brand{justify-content:center}
+      body.ly.side-collapsed .brand::after{content:attr(data-initial);font:700 26px/1 Georgia,serif;color:#fff7ea}
+    }
+    @media(min-width:761px){
+      body.ly.side-collapsed #brand-name{display:none!important}
+      body.ly .categories{flex-wrap:wrap!important;overflow:visible!important;margin-bottom:18px!important}
+      body.ly .cat{min-height:52px!important}
+    }
+    /* Pantallas medianas (tablet): menú lateral angosto automático */
+    @media(min-width:761px) and (max-width:1150px){
+      body.ly{--side:76px}
+      body.ly #brand-name,body.ly .nav button span{display:none!important}
+      body.ly .nav button{justify-content:center}
+      body.ly .brand{justify-content:center}
+      body.ly .brand::after{content:attr(data-initial);font:700 26px/1 Georgia,serif;color:#fff7ea}
+      body.ly .side-collapse{display:none!important}
+      body.ly .top-shop{display:none}
+      body.ly .meta-pill#clock{display:none}
+    }
+    @media(max-width:760px){
+      body.ly .top-shop{display:none}
+      body.ly .rail.menu-open::before{content:"";position:fixed;inset:0;background:#0007;z-index:55}
+      body.ly .rail.menu-open .nav{position:fixed!important;left:0!important;top:0!important;bottom:0!important;right:auto!important;width:min(300px,85vw)!important;
+        border-radius:0!important;padding:18px 10px!important;overflow-y:auto;z-index:60!important;display:flex!important;flex-direction:column!important;gap:2px}
+      body.ly .rail.menu-open .nav button{justify-content:flex-start!important;font-size:15px}
+      body.ly .meta-pill.cashier .user-av{width:26px;height:26px;font-size:11px}
+      body.ly .user-menu{position:fixed;left:10px;right:10px;top:auto}
+    }
   </style>
 </head>
-<body>
+<body class="ly">
 <div class="shell">
   <aside class="rail">
     <div class="brand">
@@ -627,6 +695,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       </button>
     </nav>
 
+    <button type="button" class="side-collapse" id="side-collapse" aria-label="Achicar menú" title="Achicar menú">«</button>
     <div class="rail-foot">
       <div class="online"><span class="dot"></span>Datos locales en equipo</div>
       <button class="rail-btn" id="open-settings">
@@ -644,9 +713,15 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         <p id="subheading">Cargá productos, mesas y cobros del turno.</p>
       </div>
       <div class="top-right">
-        <div class="meta-pill shift-open"><span class="live-dot"></span>Turno abierto</div>
-        <button type="button" class="meta-pill cashier" id="user-pill" title="Cambiar de usuario"><span id="shift-user">—</span></button>
+        <button type="button" class="meta-pill shift-open" id="shift-pill" title="Ver arqueo de caja"><span class="live-dot"></span>Turno abierto</button>
         <div class="meta-pill" id="clock"></div>
+        <div class="meta-pill top-shop" id="top-shop"></div>
+        <div class="user-menu-wrap">
+          <button type="button" class="meta-pill cashier" id="user-pill" aria-haspopup="menu" aria-expanded="false" title="Menú de usuario">
+            <span class="user-av" id="user-av" aria-hidden="true">?</span><span id="shift-user">—</span><span aria-hidden="true">▾</span>
+          </button>
+          <div class="user-menu hidden" id="user-menu" role="menu"></div>
+        </div>
       </div>
     </header>
 
@@ -1385,7 +1460,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   const pageAllowed = p => !PAGE_PERM[p] || can(PAGE_PERM[p]);
   function applyRole() {
     $('#shift-user').innerHTML = currentUser ? `${esc(currentUser.name)}<span class="role-tag">${esc(ROLES[currentUser.role])}</span>` : '—';
-    $$('.nav button[data-page]').forEach(b => b.classList.toggle('hidden', !pageAllowed(b.dataset.page)));
+    $('#user-av').textContent = currentUser ? initials(currentUser.name) : '?';
+    $$('.nav button[data-page]').forEach(b => { b.classList.toggle('hidden', !pageAllowed(b.dataset.page)); b.title = b.textContent.trim(); });
     $('#nav-users').classList.toggle('hidden', !can('usuarios'));
     $('#nav-settings').classList.toggle('hidden', !can('ajustes'));
     setPage(pageAllowed(currentPage) ? currentPage : (currentUser?.role === 'mozo' ? 'mesas' : 'caja'));
@@ -1497,7 +1573,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   function applyBrand() {
     $('#brand-name').textContent = db.settings.shopName || 'Ronda';
     $('#brand-sub').textContent = db.settings.shopSub || 'caja & café';
-    if (currentUser) $('#shift-user').innerHTML = `${esc(currentUser.name)}<span class="role-tag">${esc(ROLES[currentUser.role])}</span>`;
+    if (currentUser) { $('#shift-user').innerHTML = `${esc(currentUser.name)}<span class="role-tag">${esc(ROLES[currentUser.role])}</span>`; $('#user-av').textContent = initials(currentUser.name); }
     // Nombres largos: achicar la letra del logo
     layoutHeader();
   }
@@ -1510,11 +1586,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     const mob = window.innerWidth <= 760;
     $('#brand-name').style.fontSize = len <= 7 ? '' : mob
       ? (len <= 10 ? '28px' : (len <= 14 ? '22px' : '18px'))
-      : (len <= 10 ? '42px' : (len <= 14 ? '34px' : '28px'));
-    $('#brand-name').style.letterSpacing = len <= 7 ? '' : (mob ? '-0.3px' : '-1px');
-    if (window.innerWidth <= 760) { top.style.left = ''; return; }
-    const r = $('.brand').getBoundingClientRect();
-    top.style.left = Math.round(r.right + 28) + 'px';
+      : (len <= 10 ? '26px' : (len <= 14 ? '21px' : '17px'));
+    $('#brand-name').style.letterSpacing = len <= 7 ? '' : (mob ? '-0.3px' : '-0.5px');
+    top.style.left = '';
+    $('.brand').dataset.initial = (db.settings.shopName || 'R').trim().charAt(0).toUpperCase();
+    $('#top-shop').textContent = db.settings.shopName || 'Ronda';
   }
   window.addEventListener('resize', layoutHeader);
   if (document.fonts?.ready) document.fonts.ready.then(layoutHeader);
@@ -3060,7 +3136,79 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   };
   $('#nav-users').onclick = () => { $('.rail').classList.remove('menu-open'); requirePerm('usuarios', 'Usuarios y permisos', openUsersModal); };
   $('#nav-logout').onclick = logout;
-  $('#user-pill').onclick = logout;
+  // Menú de usuario (arriba a la derecha)
+  function closeUserMenu() { $('#user-menu').classList.add('hidden'); $('#user-pill').setAttribute('aria-expanded', 'false'); }
+  function openUserMenu() {
+    if (!currentUser) return;
+    const m = $('#user-menu');
+    m.innerHTML = `
+      <div class="um-head"><span class="user-av" aria-hidden="true">${esc(initials(currentUser.name))}</span>
+        <div><b>${esc(currentUser.name)}</b><br><span class="role-tag">${esc(ROLES[currentUser.role])}</span></div></div>
+      <button type="button" role="menuitem" id="um-pin">Cambiar mi PIN</button>
+      ${can('usuarios') ? '<button type="button" role="menuitem" id="um-users">Usuarios y permisos</button>' : ''}
+      ${can('ajustes') ? '<button type="button" role="menuitem" id="um-settings">Respaldo y ajustes</button>' : ''}
+      ${can('ventas_ver') ? '<button type="button" role="menuitem" id="um-cash">Arqueo de caja</button>' : ''}
+      <div class="um-sep"></div>
+      <button type="button" role="menuitem" id="um-switch">Cambiar de usuario</button>
+      <button type="button" role="menuitem" class="um-danger" id="um-logout">Cerrar sesión</button>`;
+    m.classList.remove('hidden');
+    $('#user-pill').setAttribute('aria-expanded', 'true');
+    const act = (id, fn) => { const b = $(id); if (b) b.onclick = () => { closeUserMenu(); fn(); }; };
+    act('#um-pin', openMyPinModal);
+    act('#um-users', openUsersModal);
+    act('#um-settings', openSettingsModal);
+    act('#um-cash', () => openCashboxModal());
+    act('#um-switch', logout);
+    act('#um-logout', logout);
+    m.querySelector('button')?.focus();
+  }
+  $('#user-pill').onclick = e => { e.stopPropagation(); $('#user-menu').classList.contains('hidden') ? openUserMenu() : closeUserMenu(); };
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.user-menu-wrap')) closeUserMenu();
+    // Menú lateral en celular: tocar afuera lo cierra
+    const rail = $('.rail');
+    if (rail.classList.contains('menu-open') && !e.target.closest('.nav') && !e.target.closest('#menu-toggle')) {
+      rail.classList.remove('menu-open');
+      $('#menu-toggle').setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeUserMenu(); });
+
+  function openMyPinModal() {
+    modal(`
+      <h2>Cambiar mi PIN</h2>
+      <p class="msub">${esc(currentUser.name)} · ${esc(ROLES[currentUser.role])}</p>
+      <div class="field"><label for="my-old">PIN actual</label><input id="my-old" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" /></div>
+      <div class="field-row">
+        <div class="field"><label for="my-new">PIN nuevo</label><input id="my-new" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" /></div>
+        <div class="field"><label for="my-new2">Repetir</label><input id="my-new2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" /></div>
+      </div>
+      <div class="modalactions"><button class="secondary" id="cancel-modal">Cancelar</button><button class="primary" id="my-save">Guardar</button></div>`);
+    $('#cancel-modal').onclick = hideModal;
+    $('#my-save').onclick = async () => {
+      const nw = $('#my-new').value.trim();
+      if (!/^\d{4,8}$/.test(nw)) { toast('El PIN nuevo debe tener entre 4 y 8 números.'); return; }
+      if (nw !== $('#my-new2').value.trim()) { toast('Los PIN nuevos no coinciden.'); return; }
+      if (!(await checkPin(currentUser, $('#my-old').value))) return;
+      currentUser.pinHash = await hashPin(nw);
+      persist();
+      hideModal();
+      toast('PIN actualizado');
+    };
+  }
+
+  // Menú lateral: achicar / agrandar
+  const setCollapsed = c => {
+    document.body.classList.toggle('side-collapsed', c);
+    $('#side-collapse').textContent = c ? '»' : '«';
+    $('#side-collapse').setAttribute('aria-label', c ? 'Agrandar menú' : 'Achicar menú');
+    $('#side-collapse').title = c ? 'Agrandar menú' : 'Achicar menú';
+    try { localStorage.setItem('ronda-menu-chico', c ? '1' : ''); } catch {}
+  };
+  $('#side-collapse').onclick = () => setCollapsed(!document.body.classList.contains('side-collapsed'));
+  try { if (localStorage.getItem('ronda-menu-chico')) setCollapsed(true); } catch {}
+  // "Turno abierto" abre el arqueo
+  $('#shift-pill').onclick = () => requirePerm('ventas_ver', 'Ver el arqueo de caja', () => openCashboxModal());
   $('#config-tables').onclick = () => requirePerm('plano', 'Renombrar o quitar mesas', openEditTablesModal);
 
   $('#stock-search').oninput = drawStock;
